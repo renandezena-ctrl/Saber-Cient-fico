@@ -18,8 +18,8 @@ jobs:
           HF_SPACE: ${{ vars.HF_SPACE }}
         run: |
           if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE" ]; then
-            echo "Defina o segredo HF_TOKEN e a variável HF_SPACE (usuario/saber-cientifico) em Settings > Secrets and variables > Actions."
-            exit 1
+            echo "Publicação no Hugging Face desativada: defina o segredo HF_TOKEN e a variável HF_SPACE para ativá-la."
+            exit 0
           fi
           HF_USER="${HF_SPACE%%/*}"
           git push --force "https://${HF_USER}:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:main
