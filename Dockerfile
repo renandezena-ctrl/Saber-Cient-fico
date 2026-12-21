@@ -12,7 +12,8 @@ FROM python:3.12-slim
 COPY --from=web /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
-    BACKEND_URL=http://127.0.0.1:8000 HOSTNAME=0.0.0.0 PORT=10000
+    BACKEND_URL=http://127.0.0.1:8000 HOSTNAME=0.0.0.0 PORT=10000 \
+    DATABASE_URL=sqlite+aiosqlite:////tmp/saber.db
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/app backend/app
@@ -21,5 +22,7 @@ COPY --from=web /web/.next/standalone web/
 COPY --from=web /web/.next/static web/.next/static
 COPY --from=web /web/public web/public
 COPY start.sh .
+# Hospedagens como o Hugging Face rodam o contêiner sem ser root: o cache do Next precisa ser gravável.
+RUN mkdir -p web/.next/cache && chmod -R a+rwX web/.next
 EXPOSE 10000
 CMD ["sh", "start.sh"]

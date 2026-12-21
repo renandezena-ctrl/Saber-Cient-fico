@@ -1,3 +1,14 @@
+---
+title: SABER CIENTÍFICO
+emoji: 🔬
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 10000
+pinned: false
+short_description: Busca federada em bases científicas
+---
+
 # SABER CIENTÍFICO
 
 **Todo o conhecimento científico em um só lugar.**
@@ -35,6 +46,21 @@ cd backend && pip install -r requirements-dev.txt && uvicorn app.main:app --relo
 ```bash
 cd frontend && npm install && npm run dev
 ```
+
+### Publicar na internet sem cartão (Hugging Face Spaces)
+
+O Hugging Face Spaces hospeda gratuitamente, sem cartão de crédito, o mesmo `Dockerfile` da raiz (o cabeçalho deste README já traz a configuração do Space).
+
+1. Crie uma conta em https://huggingface.co/join e confirme o e-mail.
+2. Crie um Space em https://huggingface.co/new-space: nome `saber-cientifico`, SDK **Docker**, modelo **Blank**, hardware **CPU basic (free)**, visibilidade **Public**.
+3. Gere um token com permissão de escrita em https://huggingface.co/settings/tokens (tipo **Write**).
+4. No GitHub, em *Settings → Secrets and variables → Actions*:
+   - aba **Secrets**: crie `HF_TOKEN` com o token;
+   - aba **Variables**: crie `HF_SPACE` com `seu-usuario-hf/saber-cientifico`.
+5. Em *Actions → Publicar no Hugging Face → Run workflow*. A cada push na `main` o Space é atualizado.
+6. O site fica em `https://seu-usuario-hf-saber-cientifico.hf.space` (o primeiro build leva de 5 a 10 min).
+
+Chaves opcionais (`NCBI_API_KEY`, `SEMANTIC_SCHOLAR_API_KEY`, `ANTHROPIC_API_KEY`, `CONTACT_EMAIL` …) vão em *Settings → Variables and secrets* do Space, nunca no código. Limitações do plano gratuito: o Space dorme após 48 h sem acesso; o banco é SQLite em `/tmp` (histórico e biblioteca são apagados quando o Space reinicia); sem Redis e OpenSearch (o site usa cache em memória e a busca federada funciona sem eles).
 
 ### Publicar na internet (Render)
 
