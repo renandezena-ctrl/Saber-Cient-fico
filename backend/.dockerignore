@@ -1,0 +1,5 @@
+__pycache__
+*.db
+.env
+relatorio_conexoes
+.pytest_cache

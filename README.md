@@ -1,1 +1,91 @@
-# Saber-Cient-fico
+# SABER CIENTÍFICO
+
+**Todo o conhecimento científico em um só lugar.**
+
+Plataforma de pesquisa bibliográfica federada: uma única busca consulta em paralelo as APIs oficiais de bases nacionais e internacionais, elimina duplicações e mostra em quais bases cada documento foi encontrado.
+
+| Camada | Tecnologia |
+|---|---|
+| Frontend | Next.js 15 (App Router), React 19, TypeScript |
+| Backend | Python 3.12, FastAPI, httpx assíncrono |
+| Banco de dados | PostgreSQL (histórico, biblioteca, testes de conexão) |
+| Pesquisa local | OpenSearch (índice dos documentos já recuperados) |
+| Cache | Redis (TTL de 1 h por consulta e por fonte) |
+| IA | Claude (opcional) + vocabulários oficiais (MeSH, PubChem, DeCS) |
+
+## Como executar
+
+### Com Docker (completo)
+
+```bash
+cp .env.example .env    # preencha CONTACT_EMAIL e as chaves que tiver
+docker compose up --build
+```
+
+Frontend: http://localhost:3000 · API: http://localhost:8000/docs
+
+### Sem Docker (desenvolvimento)
+
+Sem `DATABASE_URL`, `REDIS_URL` e `OPENSEARCH_URL`, o backend usa SQLite, cache em memória e desativa o índice local.
+
+```bash
+cd backend && pip install -r requirements-dev.txt && uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+### Testes
+
+```bash
+cd backend && pytest                          # 16 testes offline (parsers validados com respostas reais capturadas)
+python -m scripts.testar_conexoes             # teste ao vivo de todas as fontes -> relatorio_conexoes/relatorio.md
+```
+
+A página **/bases** também executa os testes ao vivo e grava o resultado no PostgreSQL.
+
+## Estado das integrações (teste ao vivo em 21/12/2026)
+
+| Fonte | Acesso | Situação | Observação |
+|---|---|---|---|
+| PubMed | API aberta (E-utilities) | ✅ integrada | efetch XML com resumo, MeSH, tipos de publicação |
+| PubMed Central | API aberta | ✅ integrada | esummary |
+| Europe PMC | API aberta | ✅ integrada | inclui preprints e patentes europeias |
+| SciELO | via Crossref | ✅ integrada | prefixo DOI 10.1590 (SciELO Brasil); o SciELO não publica API REST de busca |
+| OpenAlex | API aberta (CC0) | ✅ integrada | também alimenta tendências e publicações recentes |
+| Crossref | API aberta | ✅ integrada | |
+| Semantic Scholar | API aberta | ⚠️ instável sem chave | o pool público responde HTTP 429 com frequência; com `SEMANTIC_SCHOLAR_API_KEY` (gratuita) fica estável |
+| DOAJ | API aberta | ✅ integrada | |
+| BDTD (IBICT) | API aberta (VuFind) | ✅ integrada | teses e dissertações |
+| PubChem | API aberta (PUG REST) | ✅ integrada | compostos |
+| ChEMBL | API aberta | ✅ integrada | moléculas e documentos |
+| ClinicalTrials.gov | API aberta (v2) | ✅ integrada | |
+| Cochrane | via PubMed | ✅ integrada | filtro *Cochrane Database Syst Rev*; a Cochrane Library não tem API pública |
+| CORE | chave gratuita | 🔑 pronta, requer `CORE_API_KEY` | |
+| BVS / LILACS | chave (BIREME) | 🔑 pronta, requer `BVS_API_KEY` | parser no formato iAHx, **não validado ao vivo** (sem chave) |
+| Espacenet (EPO OPS) | chave gratuita | 🔑 pronta, requer `EPO_OPS_KEY/SECRET` | **não validado ao vivo** |
+| Scopus, Web of Science, Dimensions | credencial institucional | 🔑 prontas, **não validadas ao vivo** | ativar apenas com autorização da instituição |
+| Embase | contrato institucional | 🔗 link externo | sem API sem contrato |
+| Google Patents | sem API oficial | 🔗 link externo | alternativa oficial: BigQuery `patents-public-data` (faturado) |
+| WIPO PATENTSCOPE | web service pago | 🔗 link externo | |
+| INPI | sem API pública | 🔗 link externo | patentes BR aparecem no Espacenet |
+
+Nenhuma fonte é raspada (*scraping*): quando não existe API, a plataforma oferece o link direto para a busca oficial.
+
+## Funcionalidades
+
+- **Pesquisa integrada**: palavras-chave, título, DOI, PMID, autor, instituição, periódico, molécula, descritor; operadores AND/OR/NOT; período; categoria científica; escolha de bases. Botão **PESQUISAR EM TODAS AS BASES**.
+- **Deduplicação**: união por DOI, PMID, PMCID, NCT, IDs químicos/patentes e título+ano, preservando todas as fontes de origem.
+- **Resultados**: título, autores, resumo, DOI, periódico, ano, editora, palavras-chave, bases de origem e link para o original; filtros, ordenação, exportação RIS/BibTeX.
+- **16 categorias científicas**, cada uma com termos e descritores MeSH aplicados às buscas.
+- **Ferramentas de IA** (página própria para cada módulo): estratégia de busca (MeSH), sinônimos (MeSH/PubChem/DeCS), palavras-chave, resumos, comparação, análise crítica (delineamento e nível de evidência), tendências (OpenAlex), apoio à revisão e referências ABNT/Vancouver/APA.
+  - Sem `ANTHROPIC_API_KEY`: métodos determinísticos (vocabulários oficiais, extração, heurísticas declaradas).
+  - Com a chave: o Claude redige **somente** a partir dos registros recuperados, cita cada afirmação com [n], e o sistema sinaliza citações inexistentes.
+- **Biblioteca de referências** persistida no PostgreSQL.
+
+## Conformidade
+
+- Limite de requisições por fonte (ex.: o NCBI compartilha 2,5 req/s entre PubMed, PMC, Cochrane e MeSH), nova tentativa respeitando `Retry-After` e cache de 1 h.
+- Identificação por `User-Agent` e `mailto`/`email`, como pedem NCBI, OpenAlex e Crossref.
+- Somente metadados e resumos fornecidos pelas APIs; o texto completo é acessado no site do editor.
