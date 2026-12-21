@@ -40,6 +40,16 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"
 
 
+def _async_db_url(url: str) -> str:
+    """Hospedagens (Render, Heroku, Railway) fornecem postgres:// ou postgresql://; o SQLAlchemy assíncrono precisa do driver asyncpg."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+asyncpg://" + url[len(prefix):]
+    return url
+
+
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    s = Settings()
+    s.database_url = _async_db_url(s.database_url)
+    return s

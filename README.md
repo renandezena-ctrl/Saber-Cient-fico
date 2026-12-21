@@ -36,6 +36,17 @@ cd backend && pip install -r requirements-dev.txt && uvicorn app.main:app --relo
 cd frontend && npm install && npm run dev
 ```
 
+### Publicar na internet (Render)
+
+O repositório traz um `render.yaml` (Blueprint) que cria, no plano gratuito do Render, o site (frontend e API numa só imagem, pelo `Dockerfile` da raiz), um PostgreSQL e um cache Redis (Key Value).
+
+1. Crie uma conta em https://render.com entrando com o GitHub.
+2. Clique em **New → Blueprint**, escolha este repositório e clique em **Apply**.
+3. Preencha (opcional) `CONTACT_EMAIL` e as chaves quando o Render pedir.
+4. Ao terminar (5 a 15 min no primeiro deploy), o site fica em `https://saber-cientifico.onrender.com` ou num endereço parecido, mostrado no painel.
+
+Limitações do plano gratuito do Render: o site hiberna após ~15 min sem acesso e leva cerca de 1 min para acordar; o PostgreSQL gratuito expira depois de 30 dias (migre para um plano pago para manter os dados); o OpenSearch não está incluído (a busca federada funciona sem ele).
+
 ### Testes
 
 ```bash
