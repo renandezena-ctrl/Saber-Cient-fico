@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SABER CIENTÍFICO — Todo o conhecimento científico em um só lugar</title>
+<meta name="description" content="Busca federada gratuita em PubMed, PMC, Europe PMC, SciELO, OpenAlex, Crossref, Semantic Scholar, DOAJ, BDTD, PubChem, ChEMBL, ClinicalTrials.gov e Cochrane.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M38 38l12 12' stroke='%2360a5fa' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--blue:#1d5fd1;--blue-l:#e8f0fd;--gray:#f2f5f9;--line:#dbe2ec;--ink:#14213d;--muted:#5b6b82;--ok:#14804a;--warn:#a15c00;--err:#b42318;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--gray)}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.04em}
+.brand small{display:block;font-weight:400;letter-spacing:0;font-size:.72rem;color:#bcd0f0}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:#dbe6f8;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:.93rem}
+nav.main a:hover,nav.main a.on{background:var(--navy2);color:#fff}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid #3d5a85;color:#fff;border-radius:8px;padding:6px 10px}
+@media(max-width:860px){.menu-btn{display:block}nav.main{display:none;width:100%;padding-bottom:10px}nav.main.open{display:flex;flex-direction:column}}
+main{padding:26px 0 50px;min-height:70vh}
+footer{background:var(--navy);color:#bcd0f0;font-size:.85rem;padding:22px 0}
+footer a{color:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px;color:var(--navy)}
+h2{font-size:1.25rem;color:var(--navy);margin:26px 0 10px}
+h3{font-size:1.05rem;margin:0 0 6px;color:var(--navy)}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#1d4f9c);color:#fff;border-radius:14px;padding:34px 26px;margin-bottom:22px}
+.hero h1{color:#fff;font-size:2rem;letter-spacing:.03em}
+.hero p{color:#d5e3f7;margin:0 0 18px}
+.searchbox{display:flex;gap:8px;flex-wrap:wrap}
+.searchbox input[type=search]{flex:1 1 320px;padding:13px 14px;border-radius:10px;border:1px solid var(--line);font-size:1.02rem;min-width:0}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.big{padding:13px 18px;letter-spacing:.02em}
+.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.small{padding:6px 10px;font-size:.85rem;border-radius:8px}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;background:var(--blue-l);color:#174ea6;border-radius:999px;padding:3px 10px;font-size:.8rem;text-decoration:none;border:0;cursor:pointer}
+.hero .chip{background:rgba(255,255,255,.14);color:#fff}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:.75rem;font-weight:600;background:#eef1f5;color:#3b4a60}
+.tag.oa{background:#e3f4ea;color:var(--ok)}
+.tag.src{background:var(--blue-l);color:#174ea6;text-decoration:none;font-weight:500}
+label.f{display:block;font-weight:600;font-size:.88rem;margin:0 0 4px;color:var(--navy)}
+.form-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.side{position:sticky;top:78px}
+@media(max-width:860px){.side{position:static;order:2}}
+.side h4{margin:12px 0 6px;font-size:.85rem;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+.side label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:3px 0}
+.rec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.rec h3 a{color:var(--navy);text-decoration:none}
+.rec h3 a:hover{text-decoration:underline}
+.meta{color:var(--muted);font-size:.88rem;margin:2px 0 8px}
+.abs{font-size:.93rem;color:#2c3a50;white-space:pre-line}
+.abs.clip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.status{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.st{font-size:.8rem;border-radius:8px;padding:4px 8px;border:1px solid var(--line);background:#fff}
+.st b{font-weight:600}
+.st.ok{border-color:#b7e1c7}.st.err{border-color:#f3c3bd;color:var(--err)}.st.run{color:var(--muted)}.st.zero{color:var(--muted)}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.9rem}
+th{background:#f7f9fc;color:var(--navy);font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.note{background:#fff8e6;border:1px solid #f1dca5;border-radius:var(--r);padding:12px 14px;font-size:.92rem}
+.info{background:var(--blue-l);border:1px solid #c7d9f7;border-radius:var(--r);padding:12px 14px;font-size:.92rem}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #c9d6ea;border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pager{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(11,37,69,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{background:#fff;border-radius:14px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.ref{background:var(--gray);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.92rem}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-size:.9rem}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:.8rem;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%)}
+.chart rect.bar{fill:var(--blue)}
+.chart rect.bar.hl{fill:#0e3f94}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:.93rem}
+@media(max-width:600px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.kv dt{font-weight:600;color:var(--navy)}.kv dd{margin:0;word-break:break-word}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13315c"/><circle cx="28" cy="28" r="13" fill="none" stroke="#fff" stroke-width="5"/><path d="M38 38l12 12" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/><circle cx="28" cy="28" r="4" fill="#60a5fa"/></svg>
+      <span>SABER CIENTÍFICO<small>Todo o conhecimento científico em um só lugar</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰ Menu</button>
+    <nav class="main" id="nav">
+      <a href="#/" data-r="">Início</a>
+      <a href="#/avancada" data-r="avancada">Pesquisa avançada</a>
+      <a href="#/categorias" data-r="categorias">Categorias</a>
+      <a href="#/bases" data-r="bases">Bases</a>
+      <a href="#/ferramentas" data-r="ferramentas">Ferramentas</a>
+      <a href="#/selecao" data-r="selecao">Minha seleção <span id="selCount"></span></a>
+      <a href="#/sobre" data-r="sobre">Sobre</a>
+    </nav>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div></main>
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b style="color:#fff">SABER CIENTÍFICO</b> · versão HTML (sem servidor). Os metadados vêm das APIs oficiais e públicas de cada base, consultadas diretamente pelo seu navegador. Os direitos dos textos pertencem aos autores e editores; os links levam às páginas originais.</p>
+    <p style="margin:0">Dados: NLM/NCBI, EMBL-EBI, OpenAlex (CC0), Crossref, SciELO, Semantic Scholar, DOAJ, IBICT, ClinicalTrials.gov. <a href="#/sobre">Saiba mais</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============================== utilidades ============================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const parser = new DOMParser();
+function plainText(s) {
+  if (!s) return "";
+  let t = String(s);
+  for (let i = 0; i < 2; i++) {               // alguns resumos chegam com HTML escapado duas vezes
+    t = t.replace(/<\s*(br|\/p|\/div|\/li|\/h\d|\/jats:p|\/jats:sec)\s*\/?>/gi, "\n");
+    t = parser.parseFromString(t, "text/html").body.textContent || "";
+  }
+  return t.split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+}
+function normDoi(d) {
+  if (!d) return null;
+  d = String(d).trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").replace(/^doi:\s*/, "");
+  return /^10\.\d{3,9}\//.test(d) ? d : null;
+}
+const normTitle = t => (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const toYear = v => { const m = String(v ?? "").match(/(1[6-9]\d\d|20\d\d)/); return m ? +m[1] : null; };
+const uniq = a => [...new Set(a.filter(Boolean).map(x => String(x).trim()).filter(Boolean))];
+const plainTerms = q => q.replace(/\b(AND|OR|NOT)\b/g, " ").replace(/[()"*\[\]]/g, " ").replace(/\s+/g, " ").trim();
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2600); }
+function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copiado"); } catch { toast("Não foi possível copiar"); } }
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("saber_" + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("saber_" + k, JSON.stringify(v)); } catch {} }
+};
+const qs = o => Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => Array.isArray(v) ? v.map(x => `${encodeURIComponent(k)}=${encodeURIComponent(x)}`).join("&") : `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+
+/* ============================== HTTP ============================== */
+class HttpError extends Error { constructor(status) { super(status === 429 || status === 503 ? `base ocupada, tente de novo em instantes (HTTP ${status})` : status === 404 ? "não encontrado (HTTP 404)" : "HTTP " + status); this.status = status; } }
+async function fetchRaw(url, {timeout = 25000, headers, retries = 1} = {}) {
+  for (let i = 0; ; i++) {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeout);
+    try {
+      const r = await fetch(url, {signal: ctl.signal, headers});
+      if ((r.status === 429 || r.status === 503) && i < retries) { await sleep(1500 * (i + 1)); continue; }
+      if (!r.ok) throw new HttpError(r.status);
+      return r;
+    } catch (e) {
+      if (e.name === "AbortError") throw new Error("tempo esgotado");
+      if (e instanceof HttpError) throw e;
+      if (i < retries) { await sleep(800); continue; }
+      throw new Error("sem resposta (limite de uso da base ou conexão)");
+    } finally { clearTimeout(t); }
+  }
+}
+const getJSON = (u, o) => fetchRaw(u, o).then(r => r.json());
+// NCBI: no máximo 3 requisições por segundo por IP sem chave → fila única
+let ncbiChain = Promise.resolve();
+function ncbi(url, asText) {
+  const p = ncbiChain.then(() => fetchRaw(url, {retries: 2})).then(r => asText ? r.text() : r.json());
+  ncbiChain = p.catch(() => {}).then(() => sleep(360));
+  return p;
+}
+
+/* ============================== categorias ============================== */
+const CATEGORIES = [
+  ["farmacia","Farmácia","Prática farmacêutica, assistência e atenção farmacêutica.",["pharmacy","pharmacist"],["atenção farmacêutica","farmácia clínica","farmacovigilância","farmácia hospitalar"],[30]],
+  ["ciencias-farmaceuticas","Ciências Farmacêuticas","Pesquisa básica e aplicada sobre fármacos e medicamentos.",["pharmaceutical sciences","drug development"],["biofarmácia","farmacocinética","biodisponibilidade","estabilidade de fármacos"],[30]],
+  ["tecnologia-farmaceutica","Tecnologia Farmacêutica","Formulação, pré-formulação, formas farmacêuticas e processos.",["pharmaceutical technology","drug formulation","dosage form"],["pré-formulação","dissolução","liberação controlada","excipientes"],[30]],
+  ["industria-farmaceutica","Indústria Farmacêutica","Produção, qualidade, regulação e boas práticas de fabricação.",["pharmaceutical industry","good manufacturing practice","quality by design"],["boas práticas de fabricação","validação de processos","assuntos regulatórios","QbD"],[30]],
+  ["quimica","Química","Química geral, orgânica, inorgânica e físico-química.",["chemistry","chemical synthesis"],["síntese orgânica","catálise","química verde","físico-química"],[16]],
+  ["quimica-analitica","Química Analítica","Métodos analíticos, validação e instrumentação.",["analytical chemistry","chromatography","mass spectrometry","method validation"],["HPLC","espectrometria de massas","validação analítica","quimiometria"],[16]],
+  ["quimica-medicinal","Química Medicinal","Planejamento, síntese e otimização de moléculas bioativas.",["medicinal chemistry","structure-activity relationship","drug design"],["SAR","docking molecular","planejamento racional","pró-fármacos"],[30,16]],
+  ["medicina","Medicina","Pesquisa clínica e biomédica.",["medicine","clinical research"],["ensaios clínicos","medicina baseada em evidências","epidemiologia","diagnóstico"],[27]],
+  ["farmacologia","Farmacologia","Mecanismos de ação, efeitos e interações de fármacos.",["pharmacology","pharmacodynamics","pharmacokinetics"],["farmacodinâmica","farmacocinética","interações medicamentosas","farmacogenômica"],[30]],
+  ["toxicologia","Toxicologia","Efeitos adversos de substâncias químicas e avaliação de risco.",["toxicology","toxicity"],["genotoxicidade","ecotoxicologia","avaliação de risco","toxicologia clínica"],[30]],
+  ["biotecnologia","Biotecnologia","Biofármacos, engenharia genética e bioprocessos.",["biotechnology","biopharmaceutical","bioprocess"],["anticorpos monoclonais","bioprocessos","edição gênica","vacinas"],[13,24]],
+  ["engenharia-quimica","Engenharia Química","Processos, operações unitárias e scale-up.",["chemical engineering","process engineering","scale-up"],["operações unitárias","reatores","scale-up","modelagem de processos"],[15]],
+  ["ciencias-dos-materiais","Ciências dos Materiais","Polímeros, biomateriais, cerâmicos e compósitos.",["materials science","biomaterials","polymers"],["biomateriais","polímeros","caracterização de materiais","compósitos"],[25]],
+  ["ciencias-biologicas","Ciências Biológicas","Biologia celular, molecular, microbiologia e genética.",["biology","molecular biology","microbiology"],["biologia molecular","microbiologia","genética","bioquímica"],[13,24]],
+  ["nanotecnologia","Nanotecnologia","Nanomateriais, nanomedicina e nanocarreadores.",["nanotechnology","nanoparticles","nanomedicine"],["nanopartículas lipídicas","nanocarreadores","nanotoxicologia","lipossomas"],[25,30]],
+  ["ia-na-ciencia","Inteligência Artificial aplicada à ciência","Aprendizado de máquina, modelagem preditiva e descoberta assistida.",["artificial intelligence","machine learning","deep learning"],["descoberta de fármacos por IA","QSAR","aprendizado profundo","processamento de linguagem natural"],[17]],
+].map(([slug, name, desc, terms, subtopics, fields]) => ({slug, name, desc, terms, subtopics, fields}));
+const CAT = Object.fromEntries(CATEGORIES.map(c => [c.slug, c]));
+
+/* Glossário pt→en (termos comuns); as bases internacionais indexam sobretudo em inglês. */
+const GLOSSARIO = {"câncer":"neoplasms","diabetes":"diabetes mellitus","hipertensão":"hypertension","obesidade":"obesity","dor":"pain","inflamação":"inflammation","infecção":"infection","antibiótico":"antibacterial agents","antibióticos":"antibacterial agents","resistência bacteriana":"bacterial drug resistance","vacina":"vaccines","vacinas":"vaccines","nanopartículas":"nanoparticles","nanopartícula":"nanoparticles","lipossomas":"liposomes","lipossoma":"liposomes","dissolução":"dissolution","solubilidade":"solubility","estabilidade":"stability","excipientes":"excipients","comprimidos":"tablets","comprimido":"tablets","cápsulas":"capsules","formulação":"formulation","pré-formulação":"preformulation","liberação controlada":"controlled release","biodisponibilidade":"bioavailability","farmacocinética":"pharmacokinetics","farmacodinâmica":"pharmacodynamics","toxicidade":"toxicity","genotoxicidade":"genotoxicity","cromatografia":"chromatography","espectrometria de massas":"mass spectrometry","validação":"validation","plantas medicinais":"medicinal plants","fitoterápicos":"phytotherapy","óleo essencial":"essential oil","óleos essenciais":"essential oils","inteligência artificial":"artificial intelligence","aprendizado de máquina":"machine learning","depressão":"depression","ansiedade":"anxiety","alzheimer":"alzheimer disease","asma":"asthma","malária":"malaria","tuberculose":"tuberculosis","idosos":"aged","crianças":"child","gestantes":"pregnant women","adesão":"medication adherence","interações medicamentosas":"drug interactions","reações adversas":"adverse drug reactions","farmacovigilância":"pharmacovigilance","atenção farmacêutica":"pharmaceutical care","anticorpos monoclonais":"monoclonal antibodies","biofilme":"biofilm","polímeros":"polymers","hidrogel":"hydrogel","hidrogéis":"hydrogels","cicatrização":"wound healing","antioxidante":"antioxidant","antioxidantes":"antioxidants","anti-inflamatório":"anti-inflammatory","analgésicos":"analgesics","insulina":"insulin","metformina":"metformin","curcumina":"curcumin","quercetina":"quercetin","ibuprofeno":"ibuprofen","amoxicilina":"amoxicillin","omeprazol":"omeprazole","losartana":"losartan","sinvastatina":"simvastatin","cafeína":"caffeine","canabidiol":"cannabidiol","própolis":"propolis","quitosana":"chitosan","ciclodextrina":"cyclodextrin","ciclodextrinas":"cyclodextrins","nanoemulsão":"nanoemulsion","micelas":"micelles","dendrímeros":"dendrimers","neoplasias":"neoplasms","câncer de mama":"breast cancer","doenças cardiovasculares":"cardiovascular diseases","acidente vascular cerebral":"stroke","insuficiência cardíaca":"heart failure","sepse":"sepsis","artrite reumatoide":"rheumatoid arthritis","psoríase":"psoriasis","epilepsia":"epilepsy","esquizofrenia":"schizophrenia","microbiota":"microbiota","probióticos":"probiotics","vitamina d":"vitamin d","ensaio clínico":"clinical trial","revisão sistemática":"systematic review","paracetamol":"acetaminophen","dipirona":"dipyrone","ácido acetilsalicílico":"aspirin","dengue":"dengue","nanotecnologia":"nanotechnology","biotecnologia":"biotechnology","química medicinal":"medicinal chemistry","farmacologia":"pharmacology","toxicologia":"toxicology","docking molecular":"molecular docking","síntese orgânica":"organic synthesis","catálise":"catalysis","química verde":"green chemistry","bioprocessos":"bioprocess","edição gênica":"gene editing","polimorfismo":"polymorphism","cocristais":"cocrystals","cocristal":"cocrystal","dispersão sólida":"solid dispersion","dispersões sólidas":"solid dispersions","nanocarreadores":"nanocarriers","quimiometria":"chemometrics"};
+function translatePt(q) {
+  let out = " " + q.toLowerCase() + " ", hit = false;
+  for (const k of Object.keys(GLOSSARIO).sort((a, b) => b.length - a.length)) {
+    const re = new RegExp(`(^|[\\s(,;"])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[\\s),;"]|$)`, "g");
+    if (re.test(out)) { out = out.replace(re, `$1${GLOSSARIO[k]}`); hit = true; }
+  }
+  return hit ? out.trim() : null;
+}
+
+/* ============================== conectores ============================== */
+const EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
+const NCBI_TAGS = {title: "[ti]", author: "[au]", doi: "[doi]", pmid: "[uid]", affiliation: "[ad]", journal: "[ta]", subject: "[mh]"};
+function ncbiTerm(Q, extra) {
+  const q = Q.qi;
+  let t;
+  if (Q.field === "molecule") t = `(${q}[nm] OR ${q}[tiab])`;
+  else if (NCBI_TAGS[Q.field]) t = ["title", "doi", "journal", "affiliation"].includes(Q.field) ? `"${Q.q}"${NCBI_TAGS[Q.field]}` : `${Q.q}${NCBI_TAGS[Q.field]}`;
+  else t = `(${q})`;
+  if (Q.cat) t += " AND (" + CAT[Q.cat].terms.map(x => `"${x}"[tiab] OR "${x}"[mh]`).join(" OR ") + ")";
+  if (Q.y1 || Q.y2) t += ` AND ("${Q.y1 || 1800}"[dp] : "${Q.y2 || 3000}"[dp])`;
+  if (extra) t += " AND " + extra;
+  return t;
+}
+async function pubmedSearch(Q, extra, sourceId) {
+  const ids = (await ncbi(`${EUTILS}/esearch.fcgi?` + qs({db: "pubmed", term: ncbiTerm(Q, extra), retmax: Q.limit, retmode: "json", sort: "relevance", tool: "saber_cientifico"}))).esearchresult?.idlist || [];
+  if (!ids.length) return [];
+  const xml = parser.parseFromString(await ncbi(`${EUTILS}/efetch.fcgi?` + qs({db: "pubmed", id: ids.join(","), retmode: "xml", tool: "saber_cientifico"}), true), "application/xml");
+  const txt = (el, sel) => el.querySelector(sel)?.textContent?.trim() || null;
+  return [...xml.querySelectorAll("PubmedArticle")].map(art => {
+    const a = art.querySelector("MedlineCitation > Article"), pmid = txt(art, "MedlineCitation > PMID");
+    const abs = [...a.querySelectorAll("Abstract > AbstractText")].map(x => (x.getAttribute("Label") ? x.getAttribute("Label") + ": " : "") + x.textContent.trim()).join("\n");
+    const authors = [...a.querySelectorAll("AuthorList > Author")].map(au => txt(au, "CollectiveName") || (txt(au, "LastName") ? `${txt(au, "LastName")}, ${txt(au, "ForeName") || txt(au, "Initials") || ""}`.replace(/, $/, "") : null)).filter(Boolean);
+    let doi = null, pmc = null;
+    art.querySelectorAll("PubmedData ArticleIdList > ArticleId").forEach(x => { if (x.getAttribute("IdType") === "doi") doi = x.textContent; if (x.getAttribute("IdType") === "pmc") pmc = x.textContent; });
+    if (!doi) a.querySelectorAll("ELocationID").forEach(x => { if (x.getAttribute("EIdType") === "doi") doi = x.textContent; });
+    const ptypes = [...a.querySelectorAll("PublicationTypeList > PublicationType")].map(x => x.textContent);
+    const kws = [...art.querySelectorAll("KeywordList > Keyword")].map(x => x.textContent).concat([...art.querySelectorAll("MeshHeading > DescriptorName")].map(x => x.textContent));
+    const url = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+    return {title: plainText(a.querySelector("ArticleTitle")?.textContent), authors, abstract: abs, doi: normDoi(doi), pmid, pmcid: pmc,
+      journal: txt(a, "Journal > Title"), year: toYear(txt(a, "Journal PubDate Year") || txt(a, "Journal PubDate MedlineDate") || txt(a, "ArticleDate Year")),
+      keywords: uniq(kws), url, type: sourceId === "cochrane" ? "revisão sistemática" : ptypes.some(p => p.includes("Review")) ? "revisão" : ptypes.some(p => p.includes("Clinical Trial")) ? "ensaio clínico" : "artigo"};
+  });
+}
+const EPMC_FIELDS = {title: "TITLE", author: "AUTH", doi: "DOI", affiliation: "AFF", journal: "JOURNAL", molecule: "CHEM", subject: "KW"};
+const DOAJ_FIELDS = {title: "bibjson.title", author: "bibjson.author.name", doi: "doi", journal: "bibjson.journal.title", affiliation: "bibjson.author.affiliation", subject: "bibjson.keywords"};
+function crossrefParse(items) {
+  return items.map(it => {
+    const doi = normDoi(it.DOI);
+    return {title: plainText((it.title || [""])[0]), authors: (it.author || []).map(a => a.family ? `${a.family}, ${a.given || ""}`.replace(/, $/, "") : a.name).filter(Boolean),
+      abstract: plainText(it.abstract), doi, journal: (it["container-title"] || [])[0] || null, year: toYear(it.issued?.["date-parts"]?.[0]?.[0]),
+      publisher: it.publisher, keywords: uniq(it.subject || []), url: doi ? `https://doi.org/${doi}` : it.URL, language: it.language,
+      type: ({dissertation: "tese", "posted-content": "preprint", "book-chapter": "capítulo"})[it.type] || "artigo"};
+  });
+}
+async function crossrefSearch(Q, filter) {
+  if (Q.field === "doi") {
+    const d = normDoi(Q.q) || Q.q.trim();
+    return crossrefParse([(await getJSON(`https://api.crossref.org/works/${encodeURIComponent(d).replace(/%2F/g, "/")}`)).message]).filter(r => !filter || (r.doi || "").startsWith("10.1590"));
+  }
+  const key = {author: "query.author", affiliation: "query.affiliation", journal: "query.container-title", title: "query.bibliographic"}[Q.field] || "query";
+  const p = {rows: Q.limit, [key]: plainTerms(Q.qi)};
+  if (Q.cat) p.query = ((p.query || "") + " " + CAT[Q.cat].terms.join(" ")).trim();
+  const f = [];
+  if (Q.y1) f.push("from-pub-date:" + Q.y1);
+  if (Q.y2) f.push("until-pub-date:" + Q.y2);
+  if (filter) f.push(filter);
+  if (f.length) p.filter = f.join(",");
+  return crossrefParse((await getJSON("https://api.crossref.org/works?" + qs(p))).message.items || []);
+}
+function openalexParse(list) {
+  return list.map(w => {
+    const loc = w.primary_location || {}, src = loc.source || {}, ids = w.ids || {}, doi = normDoi(w.doi);
+    let abs = null;
+    if (w.abstract_inverted_index) { const pos = []; for (const [word, idx] of Object.entries(w.abstract_inverted_index)) idx.forEach(i => pos[i] = word); abs = pos.filter(Boolean).join(" "); }
+    return {title: plainText(w.display_name || w.title), authors: (w.authorships || []).map(a => a.author?.display_name).filter(Boolean), abstract: abs, doi,
+      pmid: (ids.pmid || "").split("/").pop() || null, pmcid: (ids.pmcid || "").split("/").pop() || null, journal: src.display_name || null, year: w.publication_year,
+      publisher: src.host_organization_name || null, keywords: uniq((w.keywords || []).map(k => k.display_name).concat(w.primary_topic ? [w.primary_topic.display_name] : [])),
+      url: doi ? `https://doi.org/${doi}` : loc.landing_page_url || w.id, oa: w.open_access?.is_oa, oaUrl: w.open_access?.oa_url, cited: w.cited_by_count, language: w.language,
+      type: ({dissertation: "tese", review: "revisão", preprint: "preprint"})[w.type] || "artigo"};
+  });
+}
+const S2_FIELDS = "title,authors,abstract,year,venue,externalIds,url,journal,fieldsOfStudy,openAccessPdf,publicationTypes,citationCount";
+function s2Parse(list) {
+  return list.map(d => {
+    const e = d.externalIds || {}, pts = d.publicationTypes || [];
+    return {title: d.title || "", authors: (d.authors || []).map(a => a.name).filter(Boolean), abstract: d.abstract, doi: normDoi(e.DOI), pmid: e.PubMed || null,
+      pmcid: e.PubMedCentral ? "PMC" + e.PubMedCentral : null, journal: d.journal?.name || d.venue || null, year: d.year, keywords: uniq(d.fieldsOfStudy || []),
+      url: d.url, oa: !!d.openAccessPdf, oaUrl: d.openAccessPdf?.url, cited: d.citationCount,
+      type: pts.includes("Review") ? "revisão" : pts.includes("ClinicalTrial") ? "ensaio clínico" : "artigo"};
+  });
+}
+
+const SOURCES = [
+  {id: "pubmed", name: "PubMed", content: "artigos biomédicos", home: "https://pubmed.ncbi.nlm.nih.gov/", docs: "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+    desc: "Base da National Library of Medicine (EUA) com mais de 37 milhões de citações biomédicas.", via: "NCBI E-utilities",
+    run: Q => pubmedSearch(Q, null, "pubmed"), ext: q => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(q)}`},
+  {id: "pmc", name: "PubMed Central (PMC)", content: "texto completo aberto", home: "https://www.ncbi.nlm.nih.gov/pmc/", docs: "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+    desc: "Repositório de texto completo gratuito da NLM com milhões de artigos de acesso aberto.", via: "NCBI E-utilities",
+    async run(Q) {
+      const ids = (await ncbi(`${EUTILS}/esearch.fcgi?` + qs({db: "pmc", term: ncbiTerm(Q).replace(/\[mh\]/g, "[mesh]"), retmax: Q.limit, retmode: "json", sort: "relevance", tool: "saber_cientifico"}))).esearchresult?.idlist || [];
+      if (!ids.length) return [];
+      const res = (await ncbi(`${EUTILS}/esummary.fcgi?` + qs({db: "pmc", id: ids.join(","), retmode: "json", tool: "saber_cientifico"}))).result || {};
+      return (res.uids || []).map(uid => {
+        const d = res[uid] || {}, ids2 = Object.fromEntries((d.articleids || []).map(i => [i.idtype, i.value]));
+        const pmcid = (ids2.pmcid || "PMC" + uid).replace("pmc-id: ", "").split(";")[0].trim();
+        return {title: plainText(d.title), authors: (d.authors || []).map(a => a.name).filter(Boolean), doi: normDoi(ids2.doi), pmid: ids2.pmid && ids2.pmid !== "0" ? ids2.pmid : null,
+          pmcid, journal: d.fulljournalname || d.source, year: toYear(d.pubdate), url: `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/`, oa: true, type: "artigo"};
+      });
+    }, ext: q => `https://www.ncbi.nlm.nih.gov/pmc/?term=${encodeURIComponent(q)}`},
+  {id: "cochrane", name: "Cochrane (revisões sistemáticas)", content: "revisões sistemáticas", home: "https://www.cochranelibrary.com/", docs: "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+    desc: "Revisões da Cochrane Database of Systematic Reviews, indexadas no PubMed.", via: "PubMed, filtro do periódico Cochrane Database Syst Rev (a Cochrane Library não oferece API pública)",
+    async run(Q) { return (await pubmedSearch(Q, '"Cochrane Database Syst Rev"[ta]', "cochrane")).map(r => ({...r, url: r.doi ? `https://www.cochranelibrary.com/cdsr/doi/${r.doi}/full` : r.url})); },
+    ext: q => `https://www.cochranelibrary.com/search?searchBy=6&searchText=${encodeURIComponent(q)}`},
+  {id: "europepmc", name: "Europe PMC", content: "ciências da vida, preprints", home: "https://europepmc.org/", docs: "https://europepmc.org/RestfulWebService",
+    desc: "Literatura de ciências da vida (inclui PubMed, PMC, preprints e patentes europeias).", via: "Europe PMC REST API",
+    async run(Q) {
+      let s = Q.field === "pmid" ? `EXT_ID:${Q.q} AND SRC:MED` : EPMC_FIELDS[Q.field] ? `${EPMC_FIELDS[Q.field]}:"${Q.q}"` : `(${Q.qi})`;
+      if (Q.cat) s += " AND (" + CAT[Q.cat].terms.map(t => `"${t}"`).join(" OR ") + ")";
+      if (Q.y1 || Q.y2) s += ` AND PUB_YEAR:[${Q.y1 || 1800} TO ${Q.y2 || 3000}]`;
+      const data = await getJSON("https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + qs({query: s, format: "json", resultType: "core", pageSize: Q.limit}));
+      return (data.resultList?.result || []).map(d => {
+        const pt = (d.pubTypeList?.pubType || []).join(" ").toLowerCase();
+        return {title: plainText(d.title), abstract: plainText(d.abstractText), authors: (d.authorList?.author || []).map(a => a.fullName).filter(Boolean),
+          doi: normDoi(d.doi), pmid: d.pmid || null, pmcid: d.pmcid || null, journal: d.journalInfo?.journal?.title || null, year: toYear(d.pubYear),
+          keywords: uniq((d.keywordList?.keyword || []).concat((d.meshHeadingList?.meshHeading || []).map(m => m.descriptorName))),
+          url: `https://europepmc.org/article/${d.source}/${d.id}`, oa: d.isOpenAccess === "Y", language: d.language,
+          type: d.source === "PPR" ? "preprint" : d.source === "PAT" ? "patente" : pt.includes("review") ? "revisão" : "artigo"};
+      });
+    }, ext: q => `https://europepmc.org/search?query=${encodeURIComponent(q)}`},
+  {id: "scielo", name: "SciELO", content: "periódicos latino-americanos", home: "https://www.scielo.org/", docs: "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    desc: "Scientific Electronic Library Online — periódicos de acesso aberto (coleção Brasil).", via: "Crossref, filtro prefix:10.1590 (DOIs da SciELO Brasil)",
+    run: Q => crossrefSearch({...Q, qi: Q.q}, "prefix:10.1590").then(rs => rs.map(r => ({...r, oa: true}))), ext: q => `https://search.scielo.org/?q=${encodeURIComponent(q)}`},
+  {id: "openalex", name: "OpenAlex", content: "multidisciplinar", home: "https://openalex.org/", docs: "https://docs.openalex.org/",
+    desc: "Catálogo aberto (CC0) com mais de 250 milhões de trabalhos acadêmicos.", via: "OpenAlex API",
+    async run(Q) {
+      if (Q.field === "doi") return openalexParse([await getJSON(`https://api.openalex.org/works/https://doi.org/${encodeURIComponent(normDoi(Q.q) || Q.q.trim())}`)]);
+      const p = {"per-page": Q.limit}, f = [], plain = plainTerms(Q.q).replace(/,/g, " ");
+      if (Q.field === "title") f.push("title.search:" + plain);
+      else if (Q.field === "author") f.push("raw_author_name.search:" + plain);
+      else if (Q.field === "affiliation") f.push("raw_affiliation_strings.search:" + plain);
+      else if (Q.field === "pmid") f.push("ids.pmid:" + Q.q.trim());
+      if (["all", "subject", "molecule", "journal"].includes(Q.field)) p.search = Q.qi + (Q.cat ? " AND (" + CAT[Q.cat].terms.map(t => `"${t}"`).join(" OR ") + ")" : "");
+      else if (Q.cat) p.search = CAT[Q.cat].terms.map(t => `"${t}"`).join(" OR ");
+      if (Q.y1 || Q.y2) f.push(`publication_year:${Q.y1 || ""}-${Q.y2 || ""}`);
+      if (f.length) p.filter = f.join(",");
+      return openalexParse((await getJSON("https://api.openalex.org/works?" + qs(p))).results || []);
+    }, ext: q => `https://openalex.org/works?search=${encodeURIComponent(q)}`},
+  {id: "crossref", name: "Crossref", content: "metadados de DOI", home: "https://www.crossref.org/", docs: "https://api.crossref.org/swagger-ui/index.html",
+    desc: "Registro oficial de DOIs com metadados de mais de 160 milhões de publicações.", via: "Crossref REST API",
+    run: Q => crossrefSearch(Q), ext: q => `https://search.crossref.org/search/works?q=${encodeURIComponent(q)}&from_ui=yes`},
+  {id: "semanticscholar", name: "Semantic Scholar", content: "multidisciplinar", home: "https://www.semanticscholar.org/", docs: "https://api.semanticscholar.org/api-docs/graph",
+    desc: "Motor de busca acadêmico do Allen Institute for AI. Sem chave, a cota pública é compartilhada entre todos os usuários e às vezes recusa pedidos: nesse caso a base aparece com erro e as demais seguem normalmente.", via: "Semantic Scholar Graph API",
+    async run(Q) {
+      if (Q.field === "doi" || Q.field === "pmid") {
+        const id = Q.field === "doi" ? "DOI:" + (normDoi(Q.q) || Q.q.trim()) : "PMID:" + Q.q.trim();
+        return s2Parse([await getJSON(`https://api.semanticscholar.org/graph/v1/paper/${encodeURIComponent(id)}?fields=${S2_FIELDS}`, {retries: 2})]);
+      }
+      const p = {query: plainTerms(Q.qi) + (Q.cat ? " " + CAT[Q.cat].terms[0] : ""), limit: Q.limit, fields: S2_FIELDS};
+      if (Q.y1 || Q.y2) p.year = `${Q.y1 || ""}-${Q.y2 || ""}`;
+      return s2Parse((await getJSON("https://api.semanticscholar.org/graph/v1/paper/search?" + qs(p), {retries: 2})).data || []);
+    }, ext: q => `https://www.semanticscholar.org/search?q=${encodeURIComponent(q)}`},
+  {id: "doaj", name: "DOAJ", content: "periódicos de acesso aberto", home: "https://doaj.org/", docs: "https://doaj.org/api/docs",
+    desc: "Diretório de periódicos de acesso aberto revisados por pares.", via: "DOAJ API",
+    async run(Q) {
+      let s = DOAJ_FIELDS[Q.field] ? (Q.field === "doi" ? `doi:"${normDoi(Q.q) || Q.q}"` : `${DOAJ_FIELDS[Q.field]}:"${Q.q}"`) : `(${Q.qi})`;
+      if (Q.field === "pmid") return [];
+      if (Q.cat) s += " AND (" + CAT[Q.cat].terms.map(t => `"${t}"`).join(" OR ") + ")";
+      if (Q.y1 || Q.y2) s += ` AND bibjson.year:[${Q.y1 || 1800} TO ${Q.y2 || 3000}]`;
+      const data = await getJSON(`https://doaj.org/api/search/articles/${encodeURIComponent(s)}?` + qs({pageSize: Q.limit, page: 1}));
+      return (data.results || []).map(res => {
+        const b = res.bibjson || {}, doi = normDoi((b.identifier || []).find(i => (i.type || "").toLowerCase() === "doi")?.id), link = (b.link || []).find(l => l.url)?.url;
+        return {title: plainText(b.title), authors: (b.author || []).map(a => a.name).filter(Boolean), abstract: plainText(b.abstract), doi, journal: b.journal?.title,
+          year: toYear(b.year), publisher: b.journal?.publisher, keywords: uniq(b.keywords || []), url: link || (doi ? `https://doi.org/${doi}` : `https://doaj.org/article/${res.id}`), oa: true, type: "artigo"};
+      });
+    }, ext: q => `https://doaj.org/search/articles?source=${encodeURIComponent(JSON.stringify({query: {query_string: {query: q, default_operator: "AND"}}}))}`},
+  {id: "bdtd", name: "BDTD (IBICT)", content: "teses e dissertações", home: "https://bdtd.ibict.br/", docs: "https://bdtd.ibict.br/vufind/api/v1/swagger.json",
+    desc: "Teses e dissertações defendidas em instituições brasileiras.", via: "API VuFind da BDTD",
+    async run(Q) {
+      if (["doi", "pmid", "journal", "affiliation", "molecule"].includes(Q.field)) return [];
+      let q = Q.field === "all" ? Q.q.trim() : plainTerms(Q.q);
+      if (Q.cat && Q.field === "all") q = `${q} AND (${CAT[Q.cat].terms.join(" OR ")})`;
+      const p = {lookfor: q, type: ({title: "Title", author: "Author", subject: "Subject"})[Q.field] || "AllFields", limit: Q.limit,
+        "field[]": ["id", "title", "authors", "publicationDates", "urls", "subjects", "summary", "languages", "institutions"]};
+      if (Q.y1 || Q.y2) p["filter[]"] = `publishDate:[${Q.y1 || 1800} TO ${Q.y2 || 3000}]`;
+      const data = await getJSON("https://bdtd.ibict.br/vufind/api/v1/search?" + qs(p));
+      return (data.records || []).map(d => {
+        let authors = [];
+        if (d.authors && !Array.isArray(d.authors)) for (const k of ["primary", "secondary", "corporate"]) { const v = d.authors[k] || {}; authors = authors.concat(Array.isArray(v) ? v.filter(x => typeof x === "string") : Object.keys(v)); }
+        const summary = Array.isArray(d.summary) ? d.summary.filter(s => typeof s === "string").join("\n") : d.summary;
+        return {title: plainText(d.title), authors, abstract: plainText(summary), year: toYear((d.publicationDates || [])[0]),
+          keywords: uniq((d.subjects || []).flat()), url: `https://bdtd.ibict.br/vufind/Record/${d.id}`, publisher: (d.institutions || [])[0] || null,
+          language: (d.languages || [])[0], type: "tese/dissertação", oa: true, oaUrl: d.urls?.[0]?.url};
+      });
+    }, ext: q => `https://bdtd.ibict.br/vufind/Search/Results?lookfor=${encodeURIComponent(q)}&type=AllFields`},
+  {id: "clinicaltrials", name: "ClinicalTrials.gov", content: "ensaios clínicos", home: "https://clinicaltrials.gov/", docs: "https://clinicaltrials.gov/data-api/api",
+    desc: "Registro oficial da NLM/NIH com mais de 500 mil estudos clínicos.", via: "ClinicalTrials.gov API v2",
+    async run(Q) {
+      if (["doi", "pmid", "journal"].includes(Q.field)) return [];
+      const p = {pageSize: Q.limit, format: "json"};
+      const key = ({title: "query.titles", author: "query.spons", affiliation: "query.spons", molecule: "query.intr"})[Q.field] || "query.term";
+      p[key] = key === "query.term" ? Q.qi : Q.q.trim();
+      if (Q.y1 || Q.y2) { const rng = `AREA[StartDate]RANGE[${Q.y1 || 1900}-01-01,${Q.y2 || 2100}-12-31]`; p["query.term"] = p["query.term"] ? `${p["query.term"]} AND ${rng}` : rng; }
+      const data = await getJSON("https://clinicaltrials.gov/api/v2/studies?" + qs(p));
+      return (data.studies || []).map(s => {
+        const ps = s.protocolSection || {}, idm = ps.identificationModule || {}, st = ps.statusModule || {}, dm = ps.designModule || {}, cm = ps.conditionsModule || {};
+        const summary = ps.descriptionModule?.briefSummary;
+        return {title: idm.officialTitle || idm.briefTitle || idm.nctId, authors: (ps.contactsLocationsModule?.overallOfficials || []).map(o => o.name).filter(Boolean),
+          abstract: (summary ? summary + "\n" : "") + `Status: ${st.overallStatus || "?"} · Fase: ${(dm.phases || ["N/A"]).join(", ")} · Tipo: ${dm.studyType || "?"}`,
+          publisher: ps.sponsorCollaboratorsModule?.leadSponsor?.name, year: toYear(st.startDateStruct?.date), nct: idm.nctId,
+          keywords: uniq((cm.conditions || []).concat(cm.keywords || [], (ps.armsInterventionsModule?.interventions || []).map(i => i.name))),
+          url: `https://clinicaltrials.gov/study/${idm.nctId}`, type: "ensaio clínico"};
+      });
+    }, ext: q => `https://clinicaltrials.gov/search?term=${encodeURIComponent(q)}`},
+  {id: "pubchem", name: "PubChem", content: "compostos químicos", home: "https://pubchem.ncbi.nlm.nih.gov/", docs: "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+    desc: "Banco de dados químico aberto do NIH com mais de 110 milhões de compostos.", via: "PUG REST",
+    async run(Q) {
+      const name = plainTerms(Q.qe || Q.q);
+      if (!name || ["author", "doi", "pmid", "affiliation", "journal"].includes(Q.field)) return [];
+      let names = [name];
+      try { names = (await getJSON(`https://pubchem.ncbi.nlm.nih.gov/rest/autocomplete/compound/${encodeURIComponent(name)}/json?limit=3`)).dictionary_terms?.compound || names; } catch {}
+      let cids = [], lastErr = null;
+      for (const n of names.slice(0, 3)) { try { cids = cids.concat(((await getJSON(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(n)}/cids/JSON`)).IdentifierList?.CID || []).slice(0, 2)); } catch (e) { if (e.status !== 404) lastErr = e; } }
+      cids = [...new Set(cids)].slice(0, Math.min(Q.limit, 5));
+      if (!cids.length) { if (lastErr) throw lastErr; return []; }
+      const data = await getJSON(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${cids.join(",")}/property/Title,IUPACName,MolecularFormula,MolecularWeight,SMILES,InChIKey,XLogP/JSON`);
+      return (data.PropertyTable?.Properties || []).map(p => ({title: p.Title || "CID " + p.CID, type: "composto", publisher: "PubChem / NCBI", cid: p.CID,
+        abstract: [["Nome IUPAC", p.IUPACName], ["Fórmula", p.MolecularFormula], ["Massa molar (g/mol)", p.MolecularWeight], ["SMILES", p.SMILES || p.CanonicalSMILES || p.ConnectivitySMILES], ["InChIKey", p.InChIKey], ["XLogP", p.XLogP]].filter(([, v]) => v != null).map(([k, v]) => `${k}: ${v}`).join("\n"),
+        url: `https://pubchem.ncbi.nlm.nih.gov/compound/${p.CID}`}));
+    }, ext: q => `https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(q)}`},
+  {id: "chembl", name: "ChEMBL", content: "moléculas bioativas e documentos", home: "https://www.ebi.ac.uk/chembl/", docs: "https://chembl.gitbook.io/chembl-interface-documentation/web-services/chembl-data-web-services",
+    desc: "Base curada do EMBL-EBI de moléculas bioativas, alvos e documentos de química medicinal.", via: "ChEMBL Web Services",
+    async run(Q) {
+      const q = plainTerms(Q.qe || Q.q); let out = [];
+      if (["doi", "pmid", "author", "affiliation", "journal"].includes(Q.field)) return [];
+      if (["all", "molecule", "subject"].includes(Q.field)) {
+        const m = await getJSON("https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?" + qs({q, limit: Q.field === "molecule" ? Q.limit : 3}));
+        out = out.concat((m.molecules || []).map(x => { const pr = x.molecule_properties || {}, cid = x.molecule_chembl_id; return {title: x.pref_name || cid, type: "composto", publisher: "ChEMBL / EMBL-EBI", year: x.first_approval || null,
+          abstract: [["Fase clínica máxima", x.max_phase], ["Primeira aprovação", x.first_approval], ["Fórmula", pr.full_molformula], ["Massa molar", pr.full_mwt], ["SMILES", x.molecule_structures?.canonical_smiles]].filter(([, v]) => v != null && v !== "").map(([k, v]) => `${k}: ${v}`).join("\n"),
+          keywords: uniq((x.molecule_synonyms || []).map(s => s.molecule_synonym)).slice(0, 10), url: `https://www.ebi.ac.uk/chembl/explore/compound/${cid}`}; }));
+      }
+      if (Q.field !== "molecule") {
+        const d = await getJSON("https://www.ebi.ac.uk/chembl/api/data/document/search.json?" + qs({q, limit: Q.limit}));
+        out = out.concat((d.documents || []).map(x => ({title: plainText(x.title) || x.document_chembl_id, authors: (x.authors || "").split(",").map(a => a.trim()).filter(Boolean), abstract: plainText(x.abstract),
+          doi: normDoi(x.doi), pmid: x.pubmed_id ? String(x.pubmed_id) : null, journal: x.journal_full_title || x.journal, year: toYear(x.year),
+          url: `https://www.ebi.ac.uk/chembl/explore/document/${x.document_chembl_id}`, type: x.doc_type === "PATENT" ? "patente" : "artigo"}))
+          .filter(r => (!Q.y1 || !r.year || r.year >= Q.y1) && (!Q.y2 || !r.year || r.year <= Q.y2)));
+      }
+      return out;
+    }, ext: q => `https://www.ebi.ac.uk/chembl/explore/compounds/STATE_ID:?q=${encodeURIComponent(q)}`},
+];
+const SRC = Object.fromEntries(SOURCES.map(s => [s.id, s]));
+/* Bases sem API aberta para o navegador: busca no site oficial, em nova aba. */
+const EXTERNAL = [
+  {name: "BVS / LILACS", why: "A API da BVS exige chave de acesso.", url: q => `https://pesquisa.bvsalud.org/portal/?q=${encodeURIComponent(q)}`},
+  {name: "CORE", why: "A API do CORE exige chave de acesso.", url: q => `https://core.ac.uk/search?q=${encodeURIComponent(q)}`},
+  {name: "Google Patents", why: "Sem API pública de busca.", url: q => `https://patents.google.com/?q=${encodeURIComponent(q)}`},
+  {name: "WIPO PATENTSCOPE", why: "API restrita a assinantes.", url: q => `https://patentscope.wipo.int/search/en/result.jsf?query=${encodeURIComponent(q)}`},
+  {name: "Espacenet (EPO)", why: "A API OPS exige cadastro e chave.", url: q => `https://worldwide.espacenet.com/patent/search?q=${encodeURIComponent(q)}`},
+  {name: "INPI (patentes BR)", why: "Sem API pública de busca.", url: () => "https://busca.inpi.gov.br/pePI/jsp/patentes/PatenteSearchBasico.jsp"},
+  {name: "Scopus", why: "Exige chave institucional da Elsevier.", url: () => "https://www.scopus.com/search/form.uri?display=basic"},
+  {name: "Web of Science", why: "Exige assinatura da Clarivate.", url: () => "https://www.webofscience.com/wos/woscc/basic-search"},
+  {name: "Embase", why: "Exige assinatura da Elsevier.", url: () => "https://www.embase.com/"},
+  {name: "Dimensions", why: "API exige credencial.", url: q => `https://app.dimensions.ai/discover/publication?search_text=${encodeURIComponent(q)}`},
+];
+
+/* ============================== busca federada ============================== */
+function buildQuery(o) {
+  const q = (o.q || "").trim();
+  const field = o.field || "all";
+  const en = o.tr !== "0" && ["all", "subject", "molecule"].includes(field) ? translatePt(q) : null;
+  return {q, field, y1: +o.y1 || null, y2: +o.y2 || null, cat: CAT[o.cat] ? o.cat : null, limit: Math.min(Math.max(+o.n || 15, 5), 50),
+    qi: en ? `(${q}) OR (${en})` : q, qe: en || q, en,
+    sources: (o.src ? String(o.src).split(",") : SOURCES.map(s => s.id)).filter(id => SRC[id])};
+}
+function recordKeys(r) {
+  const k = [];
+  if (r.doi) k.push("doi:" + r.doi);
+  if (r.pmid) k.push("pmid:" + r.pmid);
+  if (r.pmcid) k.push("pmc:" + r.pmcid.toUpperCase());
+  if (r.nct) k.push("nct:" + r.nct);
+  if (r.cid) k.push("cid:" + r.cid);
+  const t = normTitle(r.title);
+  if (t.length > 25) k.push("t:" + t + "|" + (r.year || ""));
+  return k;
+}
+function dedup(raw) {
+  const parent = raw.map((_, i) => i), find = i => parent[i] === i ? i : (parent[i] = find(parent[i]));
+  const seen = {};
+  raw.forEach((r, i) => recordKeys(r).forEach(k => { if (k in seen) parent[find(i)] = find(seen[k]); else seen[k] = i; }));
+  const groups = {};
+  raw.forEach((r, i) => (groups[find(i)] ||= []).push(r));
+  return Object.values(groups).map(g => {
+    const m = {...g[0], sources: [], authors: [], keywords: []};
+    for (const r of g) {
+      for (const f of ["doi", "pmid", "pmcid", "journal", "year", "publisher", "language", "oaUrl", "cited", "nct", "cid"]) if (m[f] == null && r[f] != null) m[f] = r[f];
+      if ((r.abstract || "").length > (m.abstract || "").length) m.abstract = r.abstract;
+      if (!m.authors.length && r.authors?.length) m.authors = r.authors;
+      if (r.oa) m.oa = true;
+      if (m.type === "artigo" && r.type && r.type !== "artigo") m.type = r.type;
+      m.keywords = uniq(m.keywords.concat(r.keywords || [])).slice(0, 25);
+      if (!m.sources.some(s => s.id === r._src)) m.sources.push({id: r._src, name: SRC[r._src].name, url: r.url, rank: r._rank});
+    }
+    m.key = recordKeys(m)[0] || "u:" + normTitle(m.title);
+    return m;
+  });
+}
+function rank(recs, Q) {
+  const terms = normTitle(Q.qe + " " + Q.q).split(" ").filter(w => w.length > 2);
+  for (const r of recs) {
+    const t = normTitle(r.title);
+    r.score = r.sources.reduce((s, h) => s + 1 / (8 + h.rank), 0) * 10 + terms.filter(w => t.includes(w)).length * 0.6 + (r.abstract ? 0.4 : 0) + (r.sources.length - 1) * 0.8;
+  }
+  return recs.sort((a, b) => b.score - a.score);
+}
+let LAST = null;           // última busca: {Q, status, raw, records}
+let searchSeq = 0;
+async function federated(Q, onUpdate) {
+  const seq = ++searchSeq;
+  const st = {}; Q.sources.forEach(id => st[id] = {state: "run"});
+  const raw = [];
+  const res = {Q, status: st, raw, records: [], done: false, started: Date.now()};
+  LAST = res;
+  const tasks = Q.sources.map(async id => {
+    const t0 = performance.now();
+    try {
+      const list = await SRC[id].run(Q);
+      const clean = list.filter(r => r.title).map((r, i) => ({...r, title: plainText(r.title), abstract: r.abstract ? plainText(r.abstract) : null, keywords: r.keywords || [], authors: r.authors || [], _src: id, _rank: i}));
+      raw.push(...clean);
+      st[id] = {state: clean.length ? "ok" : "zero", n: clean.length, ms: performance.now() - t0};
+    } catch (e) {
+      st[id] = {state: "err", msg: e.message, ms: performance.now() - t0};
+    }
+    if (seq === searchSeq) { res.records = rank(dedup(raw), Q); onUpdate(res); }
+  });
+  await Promise.all(tasks);
+  res.done = true;
+  if (seq === searchSeq) {
+    onUpdate(res);
+    const h = store.get("historico", []).filter(x => x.hash !== location.hash);
+    h.unshift({q: Q.q, hash: location.hash, n: res.records.length, at: new Date().toISOString()});
+    store.set("historico", h.slice(0, 15));
+  }
+  return res;
+}
+
+/* ============================== referências ============================== */
+const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+const PART = new Set(["da", "de", "do", "das", "dos", "e", "van", "von", "der", "del", "la", "le", "di"]);
+function splitName(n) {
+  n = n.replace(/\s+/g, " ").trim();
+  if (n.includes(",")) { const [f, g] = n.split(/,(.*)/s); return [f.trim(), (g || "").replace(/\./g, " ").split(" ").filter(Boolean)]; }
+  const p = n.split(" ");
+  if (p.length === 1) return [p[0], []];
+  if (/^(junior|júnior|jr|filho|neto|sobrinho)\.?$/i.test(p.at(-1)) && p.length > 2) return [p.slice(-2).join(" "), p.slice(0, -2)];
+  return [p.at(-1), p.slice(0, -1)];
+}
+const ini = (g, sep = ". ", end = ".") => { const i = g.filter(x => x && !PART.has(x.toLowerCase())).map(x => x[0].toUpperCase()); return i.length ? i.join(sep) + end : ""; };
+const isOrg = n => n.split(" ").length > 4 || /group|consortium|collaboration|committee|grupo/i.test(n);
+function refABNT(r) {
+  const d = new Date();
+  const names = r.authors.map(a => isOrg(a) ? a.toUpperCase() : (([f, g]) => `${f.toUpperCase()}, ${ini(g)}`.replace(/, $/, ""))(splitName(a)));
+  const au = names.length > 3 ? names[0] + " et al." : names.join("; ");
+  const p = [];
+  if (au) p.push(au.endsWith(".") ? au : au + ".");
+  const t = esc((r.title || "").replace(/\.$/, "")), y = r.year || "[s. d.]";
+  if ((r.type || "").startsWith("tese")) p.push(`<b>${t}</b>.`, `${y}. Tese/Dissertação${r.publisher ? " – " + esc(r.publisher) : ""}, ${y}.`);
+  else if (r.journal) p.push(t + ".", `<b>${esc(r.journal)}</b>, ${y}.`);
+  else p.push(`<b>${t}</b>.`, (r.publisher ? esc(r.publisher) + ", " : "") + y + ".");
+  if (r.doi) p.push(`DOI: ${esc(r.doi)}.`);
+  const url = r.doi ? "https://doi.org/" + r.doi : r.url;
+  if (url) p.push(`Disponível em: ${esc(url)}. Acesso em: ${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}.`);
+  return p.join(" ");
+}
+function refVancouver(r) {
+  const names = r.authors.map(a => isOrg(a) ? a : (([f, g]) => `${f} ${ini(g, "", "")}`.trim())(splitName(a)));
+  let o = names.slice(0, 6).join(", ") + (names.length > 6 ? ", et al" : "");
+  o = (o ? o + ". " : "") + esc((r.title || "").replace(/\.$/, "")) + ". ";
+  if (r.journal) o += esc(r.journal) + ". ";
+  o += (r.year || "[date unknown]") + ".";
+  if (r.doi) o += " doi:" + esc(r.doi); else if (r.url) o += " Available from: " + esc(r.url);
+  if (r.pmid) o += ` PMID: ${esc(r.pmid)}.`;
+  return o;
+}
+function refAPA(r) {
+  const n = r.authors.map(a => isOrg(a) ? a : (([f, g]) => `${f}, ${ini(g)}`.replace(/, $/, ""))(splitName(a)));
+  const au = n.length > 20 ? n.slice(0, 19).join(", ") + ", . . . " + n.at(-1) : n.length > 1 ? n.slice(0, -1).join(", ") + ", & " + n.at(-1) : n[0] || "";
+  let o = (au ? esc(au) + " " : "") + `(${r.year || "s.d."}). `;
+  if (r.journal) o += `${esc((r.title || "").replace(/\.$/, ""))}. <i>${esc(r.journal)}</i>.`;
+  else o += `<i>${esc((r.title || "").replace(/\.$/, ""))}</i>.` + (r.publisher ? " " + esc(r.publisher) + "." : "");
+  const url = r.doi ? "https://doi.org/" + r.doi : r.url;
+  if (url) o += " " + esc(url);
+  return o;
+}
+const STYLES = {abnt: ["ABNT NBR 6023", refABNT], vancouver: ["Vancouver", refVancouver], apa: ["APA 7", refAPA]};
+const htmlToText = h => parser.parseFromString(h, "text/html").body.textContent;
+function toRIS(list) {
+  return list.map(r => {
+    const ty = ({"tese/dissertação": "THES", tese: "THES", patente: "PAT", composto: "GEN", "ensaio clínico": "GEN"})[r.type] || "JOUR";
+    const L = [`TY  - ${ty}`, ...r.authors.map(a => `AU  - ${a}`), `TI  - ${r.title}`];
+    for (const [t, v] of [["JO", r.journal], ["PY", r.year], ["PB", r.publisher], ["DO", r.doi], ["UR", r.url], ["AB", r.abstract], ["LA", r.language]]) if (v) L.push(`${t}  - ${String(v).replace(/\n/g, " ")}`);
+    if (r.pmid) L.push(`AN  - PMID:${r.pmid}`);
+    (r.keywords || []).slice(0, 20).forEach(k => L.push(`KW  - ${k}`));
+    L.push("ER  - ");
+    return L.join("\n");
+  }).join("\n\n") + "\n";
+}
+function toBibTeX(list) {
+  const used = new Set();
+  return list.map(r => {
+    const base = (r.authors[0] ? splitName(r.authors[0])[0] : "anon").normalize("NFD").replace(/[^A-Za-z]/g, "") + (r.year || "");
+    let key = base || "ref", i = 1;
+    while (used.has(key)) key = base + String.fromCharCode(97 + i++);
+    used.add(key);
+    const typ = (r.type || "").startsWith("tese") ? "phdthesis" : r.journal ? "article" : "misc";
+    const f = {title: r.title, author: r.authors.join(" and "), journal: r.journal, year: r.year, publisher: r.publisher, doi: r.doi, url: r.url, pmid: r.pmid, keywords: (r.keywords || []).slice(0, 15).join(", ")};
+    return `@${typ}{${key},\n` + Object.entries(f).filter(([, v]) => v).map(([k, v]) => `  ${k} = {${String(v).replace(/[{}]/g, "")}}`).join(",\n") + "\n}";
+  }).join("\n\n") + "\n";
+}
+
+/* ============================== seleção ============================== */
+const sel = {
+  all() { return store.get("selecao", []); },
+  has(k) { return this.all().some(r => r.key === k); },
+  toggle(r) { let a = this.all(); if (a.some(x => x.key === r.key)) a = a.filter(x => x.key !== r.key); else a.push(r); store.set("selecao", a); updateSelCount(); return a.some(x => x.key === r.key); },
+};
+function updateSelCount() { const n = sel.all().length; $("#selCount").textContent = n ? `(${n})` : ""; }
+
+/* ============================== componentes ============================== */
+const FIELD_OPTS = [["all", "Todos os campos"], ["title", "Título"], ["author", "Autor"], ["doi", "DOI"], ["pmid", "PMID"], ["affiliation", "Instituição / afiliação"], ["journal", "Periódico"], ["molecule", "Molécula / substância"], ["subject", "Assunto / descritor"]];
+function searchForm(o = {}, hero = false) {
+  return `<form class="searchbox" data-search>
+    <input type="search" name="q" value="${esc(o.q || "")}" placeholder="Palavras-chave, título, DOI, PMID, autor, molécula… (aceita AND, OR, NOT e aspas)" required aria-label="Termos da pesquisa">
+    <select name="field" style="flex:0 0 190px" aria-label="Campo">${FIELD_OPTS.map(([v, l]) => `<option value="${v}" ${o.field === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <button class="btn big" type="submit">PESQUISAR EM TODAS AS BASES</button>
+  </form>${hero ? "" : ""}`;
+}
+function bindSearchForms(root) {
+  $$("form[data-search]", root).forEach(f => f.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const extra = f.dataset.extra ? JSON.parse(f.dataset.extra) : {};
+    location.hash = "#/pesquisa?" + qs({...extra, q: d.q, field: d.field !== "all" ? d.field : ""});
+  }));
+}
+function recordCard(r, idx) {
+  const au = r.authors.length > 6 ? r.authors.slice(0, 6).join("; ") + " et al." : r.authors.join("; ");
+  const meta = [r.journal && `<i>${esc(r.journal)}</i>`, r.year, r.publisher && r.publisher !== r.journal ? esc(r.publisher) : null].filter(Boolean).join(" · ");
+  const ids = [r.doi && `DOI <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">${esc(r.doi)}</a>`, r.pmid && `PMID <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(r.pmid)}/" target="_blank" rel="noopener">${esc(r.pmid)}</a>`, r.pmcid && esc(r.pmcid)].filter(Boolean).join(" · ");
+  const main = r.sources[0]?.url || r.url;
+  return `<article class="rec" data-key="${esc(r.key)}">
+    <div class="row" style="gap:6px;margin-bottom:6px"><span class="tag">${esc(r.type || "artigo")}</span>${r.oa ? '<span class="tag oa">acesso aberto</span>' : ""}${r.cited != null ? `<span class="tag">${r.cited} citações</span>` : ""}</div>
+    <h3><a href="${esc(main)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+    ${au ? `<div class="meta">${esc(au)}</div>` : ""}
+    ${meta || ids ? `<div class="meta">${meta}${meta && ids ? " · " : ""}${ids}</div>` : ""}
+    ${r.abstract ? `<div class="abs clip">${esc(r.abstract)}</div>` : '<div class="abs muted">Resumo não disponível nesta base.</div>'}
+    ${r.keywords?.length ? `<div class="chips" style="margin-top:8px">${r.keywords.slice(0, 8).map(k => `<span class="chip" style="cursor:default">${esc(k)}</span>`).join("")}</div>` : ""}
+    <div class="row" style="gap:6px;margin-top:10px;font-size:.82rem"><span class="muted">Encontrado em:</span>${r.sources.map(s => `<a class="tag src" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`).join("")}</div>
+    <div class="actions">
+      <a class="btn small light" href="#/documento/${idx}">Detalhes</a>
+      ${r.abstract && r.abstract.length > 280 ? '<button class="btn small ghost" data-act="more">Ver resumo completo</button>' : ""}
+      <button class="btn small ghost" data-act="cite">Citar</button>
+      <button class="btn small ${sel.has(r.key) ? "" : "ghost"}" data-act="sel">${sel.has(r.key) ? "✓ Selecionado" : "+ Selecionar"}</button>
+      ${r.oaUrl ? `<a class="btn small ghost" href="${esc(r.oaUrl)}" target="_blank" rel="noopener">Texto completo aberto ↗</a>` : ""}
+    </div></article>`;
+}
+function bindCards(root, getRec) {
+  root.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const card = b.closest("[data-key]"), r = getRec(card.dataset.key); if (!r) return;
+    if (b.dataset.act === "more") { const a = $(".abs", card); a.classList.toggle("clip"); b.textContent = a.classList.contains("clip") ? "Ver resumo completo" : "Recolher resumo"; }
+    if (b.dataset.act === "cite") citeModal([r]);
+    if (b.dataset.act === "sel") { const on = sel.toggle(r); b.textContent = on ? "✓ Selecionado" : "+ Selecionar"; b.classList.toggle("ghost", !on); }
+  });
+}
+function citeModal(list) {
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="box" role="dialog" aria-label="Referências"><div class="row" style="justify-content:space-between"><h3>Referência${list.length > 1 ? "s" : ""}</h3><button class="btn small light" data-x>Fechar</button></div>
+    ${Object.entries(STYLES).map(([k, [name, fn]]) => `<h4 style="margin:14px 0 4px">${name}</h4>${list.map(r => `<div class="ref">${fn(r)}</div>`).join("")}<button class="btn small ghost" data-copy="${k}">Copiar ${name}</button>`).join("")}
+    <p class="muted" style="font-size:.82rem;margin-top:14px">Gerado automaticamente a partir dos metadados das bases. Confira no documento original antes de usar.</p></div>`;
+  m.addEventListener("click", e => {
+    if (e.target === m || e.target.closest("[data-x]")) m.remove();
+    const c = e.target.closest("[data-copy]"); if (c) copy(list.map(r => htmlToText(STYLES[c.dataset.copy][1](r))).join("\n\n"));
+  });
+  document.body.append(m);
+}
+function barChart(data, {label = "Publicações"} = {}) {
+  // data: [{x, y}] — uma série; sem legenda; tooltip por barra e tabela equivalente abaixo.
+  if (!data.length) return '<div class="empty">Sem dados.</div>';
+  const W = 760, H = 280, pl = 52, pr = 10, pt = 14, pb = 34, max = Math.max(...data.map(d => d.y)) || 1;
+  const step = Math.pow(10, Math.floor(Math.log10(max))), top = Math.ceil(max / step) * step;
+  const bw = (W - pl - pr) / data.length, gap = Math.max(2, bw * 0.18);
+  const yv = v => pt + (H - pt - pb) * (1 - v / top);
+  const ticks = [0, .25, .5, .75, 1].map(f => Math.round(top * f));
+  const every = Math.ceil(data.length / 12);
+  const bars = data.map((d, i) => { const x = pl + i * bw + gap / 2, w = bw - gap, y = yv(d.y), h = H - pb - y, r = Math.min(4, w / 2, h);
+    const path = h > 0 ? `M${x},${H - pb} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${H - pb} Z` : "";
+    return `<g data-i="${i}"><rect x="${pl + i * bw}" y="${pt}" width="${bw}" height="${H - pt - pb}" fill="transparent"/><path class="barp" d="${path}" fill="var(--blue)"/>${i % every === 0 ? `<text x="${x + w / 2}" y="${H - pb + 16}" font-size="11" text-anchor="middle" fill="#5b6b82">${d.x}</text>` : ""}</g>`; }).join("");
+  const grid = ticks.map(t => `<line x1="${pl}" x2="${W - pr}" y1="${yv(t)}" y2="${yv(t)}" stroke="#e6ebf2"/><text x="${pl - 8}" y="${yv(t) + 4}" font-size="11" text-anchor="end" fill="#5b6b82">${t.toLocaleString("pt-BR")}</text>`).join("");
+  const id = "c" + Math.random().toString(36).slice(2);
+  setTimeout(() => {
+    const root = document.getElementById(id); if (!root) return;
+    const tip = $(".tip", root);
+    root.addEventListener("mousemove", e => {
+      const g = e.target.closest("g[data-i]");
+      $$(".barp", root).forEach(p => p.setAttribute("fill", "var(--blue)"));
+      if (!g) { tip.hidden = true; return; }
+      const d = data[+g.dataset.i]; $(".barp", g).setAttribute("fill", "#0e3f94");
+      const b = root.getBoundingClientRect(); tip.hidden = false; tip.style.left = (e.clientX - b.left) + "px"; tip.style.top = (e.clientY - b.top) + "px";
+      tip.textContent = `${d.x}: ${d.y.toLocaleString("pt-BR")} ${label.toLowerCase()}`;
+    });
+    root.addEventListener("mouseleave", () => { tip.hidden = true; $$(".barp", root).forEach(p => p.setAttribute("fill", "var(--blue)")); });
+  });
+  return `<div class="chart" id="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} por ano">${grid}${bars}<line x1="${pl}" x2="${W - pr}" y1="${H - pb}" y2="${H - pb}" stroke="#9aa8bc"/></svg><div class="tip" hidden></div></div>
+    <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">Ver dados em tabela</summary><div class="tbl" style="margin-top:6px"><table><tr><th>Ano</th><th>${esc(label)}</th></tr>${data.map(d => `<tr><td>${d.x}</td><td>${d.y.toLocaleString("pt-BR")}</td></tr>`).join("")}</table></div></details>`;
+}
+function catSelect(v, name = "cat") { return `<select name="${name}"><option value="">Todas as áreas</option>${CATEGORIES.map(c => `<option value="${c.slug}" ${v === c.slug ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>`; }
+async function recentList(el, cat) {
+  el.innerHTML = '<p class="muted"><span class="spinner"></span> Carregando publicações recentes (OpenAlex)…</p>';
+  const to = new Date(), from = new Date(Date.now() - 45 * 864e5), iso = d => d.toISOString().slice(0, 10);
+  const c = CAT[cat];
+  let f = `from_publication_date:${iso(from)},to_publication_date:${iso(to)},has_abstract:true,type:article,primary_location.source.type:journal`;
+  f += ",primary_topic.field.id:" + (c ? c.fields : [30, 16]).join("|");
+  const p = {filter: f, sort: "publication_date:desc", "per-page": 8};
+  if (c && ["ia-na-ciencia", "nanotecnologia", "toxicologia", "farmacia"].includes(c.slug)) p.search = c.terms.join(" OR ");
+  try {
+    const recs = openalexParse((await getJSON("https://api.openalex.org/works?" + qs(p))).results || []);
+    el.innerHTML = recs.length ? recs.map(r => `<div class="rec" style="padding:12px 14px"><h3 style="font-size:.98rem"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3><div class="meta" style="margin:0">${esc(r.authors.slice(0, 3).join("; "))}${r.authors.length > 3 ? " et al." : ""} · <i>${esc(r.journal || "")}</i> · ${r.year || ""} ${r.oa ? '<span class="tag oa">acesso aberto</span>' : ""}</div></div>`).join("") + '<p class="muted" style="font-size:.82rem">Fonte: OpenAlex (CC0), artigos dos últimos 45 dias.</p>' : '<div class="empty">Nada encontrado.</div>';
+  } catch (e) { el.innerHTML = `<div class="note">Não foi possível carregar as publicações recentes (${esc(e.message)}).</div>`; }
+}
+
+/* ============================== páginas ============================== */
+const app = $("#app");
+const PAGES = {};
+PAGES[""] = () => {
+  const h = store.get("historico", []);
+  app.innerHTML = `<section class="hero">
+      <h1>SABER CIENTÍFICO</h1><p>Todo o conhecimento científico em um só lugar. Uma única busca consulta ao mesmo tempo ${SOURCES.length} bases científicas abertas, junta os resultados repetidos e mostra onde cada documento foi encontrado.</p>
+      ${searchForm()}
+      <div class="chips" style="margin-top:14px">${CATEGORIES.slice(0, 8).map(c => `<a class="chip" href="#/categoria/${c.slug}">${esc(c.name)}</a>`).join("")}<a class="chip" href="#/categorias">Ver as 16 áreas →</a></div>
+    </section>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+      <a class="card" href="#/avancada" style="text-decoration:none"><h3>Pesquisa avançada</h3><p class="muted" style="margin:0">Campo, período, área e escolha das bases.</p></a>
+      <a class="card" href="#/ferramentas/estrategia" style="text-decoration:none"><h3>Estratégia de busca</h3><p class="muted" style="margin:0">Monte a expressão booleana com descritores MeSH.</p></a>
+      <a class="card" href="#/ferramentas/tendencias" style="text-decoration:none"><h3>Tendências</h3><p class="muted" style="margin:0">Publicações por ano e principais periódicos.</p></a>
+      <a class="card" href="#/bases" style="text-decoration:none"><h3>Bases integradas</h3><p class="muted" style="margin:0">Quais bases são consultadas e teste de conexão.</p></a>
+    </div>
+    ${h.length ? `<h2>Suas pesquisas recentes</h2><div class="chips">${h.slice(0, 10).map(x => `<a class="chip" href="${esc(x.hash)}">${esc(x.q)} (${x.n})</a>`).join("")}</div>` : ""}
+    <div class="row" style="justify-content:space-between;margin-top:8px"><h2>Publicações recentes</h2><div style="min-width:240px">${catSelect("farmacia", "recentCat")}</div></div>
+    <div id="recent"></div>`;
+  bindSearchForms(app);
+  const s = $("select[name=recentCat]"); s.addEventListener("change", () => recentList($("#recent"), s.value)); recentList($("#recent"), "farmacia");
+};
+PAGES.avancada = () => {
+  app.innerHTML = `<h1>Pesquisa avançada</h1><p class="lead">Combine campos, período, área do conhecimento e escolha quais bases consultar.</p>
+  <form class="card" id="adv">
+    <label class="f" for="aq">Termos da pesquisa</label>
+    <input type="search" id="aq" name="q" required placeholder='Ex.: (curcumin OR curcuma) AND nanoparticles NOT review'>
+    <p class="muted" style="font-size:.85rem;margin:6px 0 14px">Operadores: <b>AND</b>, <b>OR</b>, <b>NOT</b>, parênteses e "aspas" para frases. Termos em português comuns são traduzidos também para o inglês.</p>
+    <div class="form-grid">
+      <div><label class="f">Campo</label><select name="field">${FIELD_OPTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></div>
+      <div><label class="f">Área do conhecimento</label>${catSelect("")}</div>
+      <div><label class="f">Ano inicial</label><input type="number" name="y1" min="1800" max="2100" placeholder="ex.: 2015"></div>
+      <div><label class="f">Ano final</label><input type="number" name="y2" min="1800" max="2100" placeholder="ex.: 2026"></div>
+      <div><label class="f">Resultados por base</label><select name="n"><option>10</option><option selected>15</option><option>25</option><option>50</option></select></div>
+      <div><label class="f">Tradução pt→en</label><select name="tr"><option value="1">Incluir termos em inglês</option><option value="0">Usar só o que digitei</option></select></div>
+    </div>
+    <h3 style="margin-top:18px">Bases <button type="button" class="btn small ghost" id="all">Marcar todas</button> <button type="button" class="btn small ghost" id="none">Desmarcar</button></h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px">${SOURCES.map(s => `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="src" value="${s.id}" checked> ${esc(s.name)} <span class="muted" style="font-size:.78rem">${esc(s.content)}</span></label>`).join("")}</div>
+    <div class="row" style="margin-top:18px"><button class="btn big" type="submit">PESQUISAR EM TODAS AS BASES SELECIONADAS</button></div>
+  </form>`;
+  $("#all").onclick = () => $$("input[name=src]").forEach(c => c.checked = true);
+  $("#none").onclick = () => $$("input[name=src]").forEach(c => c.checked = false);
+  $("#adv").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target), src = f.getAll("src");
+    if (!src.length) return toast("Escolha ao menos uma base");
+    location.hash = "#/pesquisa?" + qs({q: f.get("q"), field: f.get("field") !== "all" ? f.get("field") : "", cat: f.get("cat"), y1: f.get("y1"), y2: f.get("y2"), n: f.get("n") !== "15" ? f.get("n") : "", tr: f.get("tr") === "0" ? "0" : "", src: src.length === SOURCES.length ? "" : src.join(",")});
+  });
+};
+PAGES.pesquisa = params => {
+  const o = Object.fromEntries(params);
+  if (!o.q) { location.hash = "#/"; return; }
+  const Q = buildQuery(o);
+  const view = {page: 1, srcF: new Set(), typeF: "", oaOnly: false, sort: "rel"};
+  app.innerHTML = `${searchForm(o)}
+    <div class="info" style="margin-top:12px;font-size:.88rem">${Q.cat ? `Área: <b>${esc(CAT[Q.cat].name)}</b> · ` : ""}${Q.y1 || Q.y2 ? `Período: <b>${Q.y1 || "…"}–${Q.y2 || "…"}</b> · ` : ""}Campo: <b>${FIELD_OPTS.find(f => f[0] === Q.field)[1]}</b>${Q.en ? ` · Também pesquisado em inglês: <b>${esc(Q.en)}</b>` : ""} · <a href="#/avancada">refinar</a></div>
+    <div class="status" id="status"></div>
+    <div class="layout"><aside class="side card" id="side"></aside><section><div class="row" style="justify-content:space-between;margin-bottom:10px"><div id="summary" class="muted"></div>
+      <div class="row"><select id="sort" style="width:auto"><option value="rel">Mais relevantes</option><option value="new">Mais recentes</option><option value="old">Mais antigos</option><option value="src">Em mais bases</option></select>
+      <button class="btn small light" id="selAll">Selecionar página</button></div></div><div id="list"></div><div class="pager" id="pager"></div>
+      <details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:600;color:var(--navy)">Pesquisar também em bases sem API aberta (abre o site oficial)</summary>
+      <div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">${EXTERNAL.map(x => `<a class="btn small ghost" style="justify-content:flex-start" href="${esc(x.url(Q.q))}" target="_blank" rel="noopener" title="${esc(x.why)}">${esc(x.name)} ↗</a>`).join("")}</div></details>
+    </section></div>`;
+  bindSearchForms(app);
+  const statusEl = $("#status");
+  const extra = {}; for (const k of ["cat", "y1", "y2", "n", "tr", "src"]) if (o[k]) extra[k] = o[k];
+  $("form[data-search]").dataset.extra = JSON.stringify(extra);
+  let res = null;
+  const filtered = () => {
+    let L = res.records.filter(r => (!view.srcF.size || r.sources.some(s => view.srcF.has(s.id))) && (!view.typeF || r.type === view.typeF) && (!view.oaOnly || r.oa));
+    if (view.sort === "new") L = [...L].sort((a, b) => (b.year || 0) - (a.year || 0));
+    if (view.sort === "old") L = [...L].sort((a, b) => (a.year || 9999) - (b.year || 9999));
+    if (view.sort === "src") L = [...L].sort((a, b) => b.sources.length - a.sources.length || b.score - a.score);
+    return L;
+  };
+  const PER = 20;
+  function renderList() {
+    if (!res) return;
+    const L = filtered(), pages = Math.max(1, Math.ceil(L.length / PER));
+    view.page = Math.min(view.page, pages);
+    const slice = L.slice((view.page - 1) * PER, view.page * PER);
+    $("#list").innerHTML = slice.length ? slice.map(r => recordCard(r, res.records.indexOf(r))).join("") : (res.done ? '<div class="empty card">Nenhum documento encontrado com esses critérios. Tente termos mais gerais, outro campo ou remova filtros.</div>' : '<div class="empty"><span class="spinner"></span> Consultando as bases…</div>');
+    $("#pager").innerHTML = pages > 1 ? Array.from({length: pages}, (_, i) => `<button class="btn small ${i + 1 === view.page ? "" : "light"}" data-p="${i + 1}">${i + 1}</button>`).join("") : "";
+    $("#summary").innerHTML = `<b>${L.length}</b> documento${L.length === 1 ? "" : "s"} único${L.length === 1 ? "" : "s"}${L.length !== res.records.length ? ` (de ${res.records.length})` : ""} · ${res.raw.length} resultados brutos ${res.done ? "" : '<span class="spinner"></span>'}`;
+  }
+  function renderSide() {
+    const cnt = {}, types = {};
+    res.records.forEach(r => { r.sources.forEach(s => cnt[s.id] = (cnt[s.id] || 0) + 1); types[r.type] = (types[r.type] || 0) + 1; });
+    $("#side").innerHTML = `<h4 style="margin-top:0">Filtrar por base</h4>${Q.sources.filter(id => cnt[id]).map(id => `<label><input type="checkbox" data-src="${id}" ${view.srcF.has(id) ? "checked" : ""}> ${esc(SRC[id].name)} <span class="muted">(${cnt[id]})</span></label>`).join("") || '<p class="muted">—</p>'}
+      <h4>Tipo de documento</h4><select id="typeF"><option value="">Todos</option>${Object.entries(types).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<option value="${esc(t)}" ${view.typeF === t ? "selected" : ""}>${esc(t)} (${n})</option>`).join("")}</select>
+      <h4>Acesso</h4><label><input type="checkbox" id="oaF" ${view.oaOnly ? "checked" : ""}> Somente acesso aberto</label>
+      <h4>Exportar resultados</h4><div class="row" style="gap:6px"><button class="btn small ghost" data-exp="ris">RIS</button><button class="btn small ghost" data-exp="bib">BibTeX</button><button class="btn small ghost" data-exp="csv">CSV</button></div>`;
+  }
+  function renderStatus() {
+    $("#status").innerHTML = Q.sources.map(id => { const s = res.status[id];
+      const txt = s.state === "run" ? '<span class="spinner"></span>' : s.state === "ok" ? `${s.n} · ${(s.ms / 1000).toFixed(1)} s` : s.state === "zero" ? "0 resultados" : "erro";
+      return `<span class="st ${s.state}" title="${esc(s.msg || "")}"><b>${esc(SRC[id].name)}</b> ${txt}${s.state === "err" ? ": " + esc(s.msg) : ""}</span>`; }).join("");
+  }
+  $("#side").addEventListener("change", e => {
+    if (e.target.dataset.src) { e.target.checked ? view.srcF.add(e.target.dataset.src) : view.srcF.delete(e.target.dataset.src); }
+    if (e.target.id === "typeF") view.typeF = e.target.value;
+    if (e.target.id === "oaF") view.oaOnly = e.target.checked;
+    view.page = 1; renderList();
+  });
+  $("#side").addEventListener("click", e => {
+    const b = e.target.closest("[data-exp]"); if (!b || !res) return;
+    const L = filtered(), name = "saber-cientifico-" + plainTerms(Q.q).slice(0, 30).replace(/\W+/g, "-");
+    if (b.dataset.exp === "ris") download(name + ".ris", toRIS(L), "application/x-research-info-systems");
+    if (b.dataset.exp === "bib") download(name + ".bib", toBibTeX(L), "application/x-bibtex");
+    if (b.dataset.exp === "csv") { const c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      download(name + ".csv", "\ufeff" + ["titulo;autores;ano;periodico;doi;pmid;tipo;bases;link", ...L.map(r => [r.title, r.authors.join("; "), r.year, r.journal, r.doi, r.pmid, r.type, r.sources.map(s => s.name).join(", "), r.sources[0]?.url].map(c).join(";"))].join("\n"), "text/csv"); }
+  });
+  $("#sort").onchange = e => { view.sort = e.target.value; view.page = 1; renderList(); };
+  $("#pager").onclick = e => { const b = e.target.closest("[data-p]"); if (b) { view.page = +b.dataset.p; renderList(); scrollTo({top: 0, behavior: "smooth"}); } };
+  $("#selAll").onclick = () => { if (!res) return; const L = filtered().slice((view.page - 1) * PER, view.page * PER); L.forEach(r => { if (!sel.has(r.key)) sel.toggle(r); }); renderList(); toast(`${L.length} documentos na sua seleção`); };
+  bindCards($("#list"), k => res?.records.find(r => r.key === k));
+  const reuse = LAST && LAST.Q && JSON.stringify(LAST.Q) === JSON.stringify(Q) && LAST.done;
+  const update = r => { if (!document.body.contains(statusEl)) return; res = r; renderStatus(); renderSide(); renderList(); };
+  if (reuse) update(LAST); else federated(Q, update);
+};
+PAGES.documento = (params, idx) => {
+  const r = LAST?.records?.[+idx];
+  if (!r) { app.innerHTML = `<div class="card empty">Este documento não está mais na memória (a página foi recarregada). <a href="#/">Faça uma nova pesquisa</a>.</div>`; return; }
+  const dl = [["Autores", r.authors.join("; ")], ["Periódico", r.journal], ["Ano", r.year], ["Editora / instituição", r.publisher], ["Tipo", r.type],
+    ["DOI", r.doi && `<a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">${esc(r.doi)}</a>`], ["PMID", r.pmid && `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(r.pmid)}/" target="_blank" rel="noopener">${esc(r.pmid)}</a>`],
+    ["PMCID", r.pmcid && `<a href="https://pmc.ncbi.nlm.nih.gov/articles/${esc(r.pmcid)}/" target="_blank" rel="noopener">${esc(r.pmcid)}</a>`], ["Idioma", r.language], ["Citações (OpenAlex/S2)", r.cited],
+    ["Acesso aberto", r.oa ? "sim" + (r.oaUrl ? ` — <a href="${esc(r.oaUrl)}" target="_blank" rel="noopener">texto completo</a>` : "") : null],
+    ["Palavras-chave", r.keywords.length ? r.keywords.map(esc).join("; ") : null]];
+  app.innerHTML = `<p><a href="javascript:history.back()">← Voltar aos resultados</a></p>
+    <article class="card"><div class="row" style="gap:6px;margin-bottom:8px"><span class="tag">${esc(r.type)}</span>${r.oa ? '<span class="tag oa">acesso aberto</span>' : ""}</div>
+    <h1 style="font-size:1.4rem">${esc(r.title)}</h1>
+    <dl class="kv" style="margin:16px 0">${dl.filter(([, v]) => v != null && v !== "").map(([k, v]) => `<dt>${k}</dt><dd>${["DOI", "PMID", "PMCID", "Acesso aberto", "Palavras-chave"].includes(k) ? v : esc(v)}</dd>`).join("")}</dl>
+    <h2>Resumo</h2><div class="abs">${r.abstract ? esc(r.abstract) : '<span class="muted">Resumo não disponível nas bases consultadas.</span>'}</div>
+    <h2>Onde foi encontrado (${r.sources.length})</h2><div class="tbl"><table><tr><th>Base</th><th>Link</th></tr>${r.sources.map(s => `<tr><td>${esc(s.name)}</td><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></td></tr>`).join("")}</table></div>
+    <h2>Como citar</h2>${Object.values(STYLES).map(([n, fn]) => `<h4 style="margin:10px 0 2px">${n}</h4><div class="ref">${fn(r)}</div>`).join("")}
+    <div class="actions" style="margin-top:16px"><button class="btn" id="tg">${sel.has(r.key) ? "✓ Na seleção" : "+ Adicionar à seleção"}</button><button class="btn ghost" id="rx">Baixar RIS</button><button class="btn ghost" id="bx">Baixar BibTeX</button></div></article>`;
+  $("#tg").onclick = e => { e.target.textContent = sel.toggle(r) ? "✓ Na seleção" : "+ Adicionar à seleção"; };
+  $("#rx").onclick = () => download("referencia.ris", toRIS([r]), "application/x-research-info-systems");
+  $("#bx").onclick = () => download("referencia.bib", toBibTeX([r]), "application/x-bibtex");
+};
+PAGES.categorias = () => {
+  app.innerHTML = `<h1>Categorias</h1><p class="lead">16 áreas do conhecimento. Cada área filtra a busca com termos específicos em todas as bases.</p>
+    <div class="grid">${CATEGORIES.map(c => `<a class="card" href="#/categoria/${c.slug}" style="text-decoration:none;color:inherit"><h3>${esc(c.name)}</h3><p class="muted" style="margin:0 0 8px;font-size:.92rem">${esc(c.desc)}</p><div class="chips">${c.subtopics.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div></a>`).join("")}</div>`;
+};
+PAGES.categoria = (params, slug) => {
+  const c = CAT[slug]; if (!c) { app.innerHTML = '<div class="empty card">Categoria não encontrada.</div>'; return; }
+  app.innerHTML = `<p><a href="#/categorias">← Categorias</a></p><h1>${esc(c.name)}</h1><p class="lead">${esc(c.desc)}</p>
+    <div class="card">${searchForm()}<p class="muted" style="font-size:.85rem;margin:8px 0 0">A pesquisa fica restrita a esta área (termos: ${c.terms.map(esc).join(", ")}).</p></div>
+    <h2>Subáreas</h2><div class="chips">${c.subtopics.map(s => `<a class="chip" href="#/pesquisa?${qs({q: s, cat: c.slug})}">${esc(s)}</a>`).join("")}</div>
+    <h2>Publicações recentes na área</h2><div id="recent"></div>`;
+  bindSearchForms(app); $("form[data-search]").dataset.extra = JSON.stringify({cat: c.slug});
+  recentList($("#recent"), c.slug);
+};
+PAGES.bases = () => {
+  app.innerHTML = `<h1>Bases de dados</h1><p class="lead">${SOURCES.length} bases são consultadas diretamente pelo seu navegador, pelas APIs oficiais e abertas. As demais exigem chave, assinatura ou não têm API pública: para elas o site oferece a busca no site oficial.</p>
+    <div class="row" style="margin-bottom:12px"><button class="btn" id="test">Testar todas as conexões agora</button><span class="muted" id="tinfo"></span></div>
+    <div class="tbl"><table><tr><th>Base</th><th>Conteúdo</th><th>Como é consultada</th><th>Situação</th></tr>
+    ${SOURCES.map(s => `<tr><td><a href="${s.home}" target="_blank" rel="noopener"><b>${esc(s.name)}</b></a><br><span class="muted" style="font-size:.82rem">${esc(s.desc)}</span></td><td>${esc(s.content)}</td><td>${esc(s.via)} · <a href="${s.docs}" target="_blank" rel="noopener">documentação</a></td><td id="t-${s.id}"><span class="tag oa">integrada</span></td></tr>`).join("")}
+    ${EXTERNAL.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>—</td><td>${esc(x.why)}</td><td><span class="tag">link externo</span></td></tr>`).join("")}</table></div>
+    <p class="muted" style="font-size:.85rem">O teste faz uma busca real pelo termo "aspirin" em cada base e mede o tempo de resposta. O Semantic Scholar sem chave usa uma cota pública compartilhada e às vezes responde "429" (limite excedido): tente de novo mais tarde.</p>`;
+  $("#test").onclick = async e => {
+    e.target.disabled = true; $("#tinfo").innerHTML = '<span class="spinner"></span> testando…';
+    const Q = buildQuery({q: "aspirin", n: 3, tr: "0"}); let ok = 0;
+    await Promise.all(SOURCES.map(async s => {
+      const cell = $("#t-" + s.id); cell.innerHTML = '<span class="spinner"></span>'; const t0 = performance.now();
+      try { const r = await s.run(Q); ok++; cell.innerHTML = `<span class="tag oa">✓ conectada</span><br><span class="muted" style="font-size:.8rem">${r.length} resultado(s) · ${((performance.now() - t0) / 1000).toFixed(1)} s</span>`; }
+      catch (err) { cell.innerHTML = `<span class="tag" style="background:#fde8e6;color:var(--err)">✗ falhou</span><br><span class="muted" style="font-size:.8rem">${esc(err.message)}</span>`; }
+    }));
+    e.target.disabled = false; $("#tinfo").textContent = `${ok} de ${SOURCES.length} bases responderam (${new Date().toLocaleTimeString("pt-BR")}).`;
+  };
+};
+PAGES.selecao = () => {
+  const list = sel.all();
+  app.innerHTML = `<h1>Minha seleção</h1><p class="lead">Documentos que você marcou. Ficam salvos neste navegador.</p>
+    ${list.length ? `<div class="card" style="margin-bottom:14px"><div class="row"><label class="f" style="margin:0">Estilo</label><select id="sty" style="width:auto">${Object.entries(STYLES).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join("")}</select>
+      <button class="btn small" id="cp">Copiar lista de referências</button><button class="btn small ghost" id="ris">Baixar RIS</button><button class="btn small ghost" id="bib">Baixar BibTeX</button><button class="btn small ghost" id="clr" style="margin-left:auto;color:var(--err)">Limpar seleção</button></div>
+      <div id="refs" style="margin-top:12px"></div></div><div id="list">${list.map(r => recordCard(r, -1).replace(/<a class="btn small light" href="#\/documento\/-1">Detalhes<\/a>/, "")).join("")}</div>`
+    : '<div class="card empty">Nada selecionado ainda. Use “+ Selecionar” nos resultados de uma pesquisa.</div>'}`;
+  if (!list.length) return;
+  const sorted = () => [...sel.all()].sort((a, b) => ((a.authors[0] || a.title).localeCompare(b.authors[0] || b.title, "pt")));
+  const refs = () => { const k = $("#sty").value; $("#refs").innerHTML = (k === "vancouver" ? sel.all() : sorted()).map((r, i) => `<div class="ref">${k === "vancouver" ? (i + 1) + ". " : ""}${STYLES[k][1](r)}</div>`).join(""); };
+  refs(); $("#sty").onchange = refs;
+  $("#cp").onclick = () => { const k = $("#sty").value; copy((k === "vancouver" ? sel.all() : sorted()).map((r, i) => (k === "vancouver" ? (i + 1) + ". " : "") + htmlToText(STYLES[k][1](r))).join("\n\n")); };
+  $("#ris").onclick = () => download("minha-selecao.ris", toRIS(sel.all()), "application/x-research-info-systems");
+  $("#bib").onclick = () => download("minha-selecao.bib", toBibTeX(sel.all()), "application/x-bibtex");
+  $("#clr").onclick = () => { if (confirm("Remover todos os documentos da seleção?")) { store.set("selecao", []); updateSelCount(); route(); } };
+  bindCards($("#list"), k => sel.all().find(r => r.key === k));
+  $("#list").addEventListener("click", e => { if (e.target.closest("[data-act=sel]")) setTimeout(route, 150); });
+};
+const TOOLS = [
+  ["sinonimos", "Sinônimos e descritores", "Descritores MeSH (NLM) com termos equivalentes e sinônimos químicos do PubChem."],
+  ["estrategia", "Estratégia de busca", "Monte a expressão booleana por conceitos, pronta para PubMed, Europe PMC e outras bases."],
+  ["tendencias", "Tendências", "Volume de publicações por ano, periódicos que mais publicam e proporção de acesso aberto (OpenAlex)."],
+  ["citacao", "Gerar referência por DOI", "Busca os metadados oficiais no Crossref e formata em ABNT, Vancouver e APA."],
+];
+PAGES.ferramentas = (params, tool) => {
+  if (!tool) {
+    app.innerHTML = `<h1>Ferramentas</h1><p class="lead">Recursos de apoio à pesquisa, sempre baseados em fontes verificáveis.</p>
+      <div class="grid">${TOOLS.map(([id, n, d]) => `<a class="card" href="#/ferramentas/${id}" style="text-decoration:none;color:inherit"><h3>${n}</h3><p class="muted" style="margin:0">${d}</p></a>`).join("")}</div>
+      <div class="note" style="margin-top:18px">As funções de inteligência artificial (resumos, comparação, análise crítica, apoio a revisões) dependem de um servidor com chave de API e não estão nesta versão HTML. As ferramentas acima funcionam sem servidor.</div>`;
+    return;
+  }
+  const t = TOOLS.find(x => x[0] === tool); if (!t) { location.hash = "#/ferramentas"; return; }
+  const head = `<p><a href="#/ferramentas">← Ferramentas</a></p><h1>${t[1]}</h1><p class="lead">${t[2]}</p>`;
+  if (tool === "sinonimos") {
+    app.innerHTML = head + `<form class="card row" id="f"><input type="text" name="q" required placeholder="Ex.: curcumina, paracetamol, diabetes" style="flex:1 1 300px"><button class="btn">Buscar</button></form><div id="out" style="margin-top:14px"></div>`;
+    $("#f").onsubmit = async e => {
+      e.preventDefault(); const q = new FormData(e.target).get("q").trim(), en = translatePt(q) || q, out = $("#out");
+      out.innerHTML = '<p class="muted"><span class="spinner"></span> Consultando MeSH e PubChem…</p>';
+      let html = en !== q ? `<div class="info">Termo em inglês usado: <b>${esc(en)}</b> (glossário interno).</div>` : "";
+      try {
+        const ids = (await ncbi(`${EUTILS}/esearch.fcgi?` + qs({db: "mesh", term: `"${en}"[MeSH Terms] OR ${en}[All Fields]`, retmax: 10, retmode: "json", tool: "saber_cientifico"}))).esearchresult?.idlist || [];
+        let items = [];
+        if (ids.length) { const r = (await ncbi(`${EUTILS}/esummary.fcgi?` + qs({db: "mesh", id: ids.join(","), retmode: "json", tool: "saber_cientifico"}))).result || {}; items = (r.uids || []).map(u => r[u]).filter(d => d?.ds_meshterms?.length); }
+        const low = en.toLowerCase();
+        items.sort((a, b) => (b.ds_meshterms.some(x => x.toLowerCase() === low) ? 2 : 0) + (b.ds_meshterms[0].toLowerCase().includes(low) ? 1 : 0) - (a.ds_meshterms.some(x => x.toLowerCase() === low) ? 2 : 0) - (a.ds_meshterms[0].toLowerCase().includes(low) ? 1 : 0));
+        html += `<h2>Descritores MeSH</h2>` + (items.length ? items.slice(0, 4).map(d => `<div class="card" style="margin-bottom:10px"><h3>${esc(d.ds_meshterms[0])} <span class="tag">${esc(d.ds_meshui || "")}</span></h3>${d.ds_scopenote ? `<p class="muted" style="font-size:.9rem">${esc(d.ds_scopenote)}</p>` : ""}
+          <div class="chips">${d.ds_meshterms.slice(1, 25).map(x => `<span class="chip" style="cursor:default">${esc(x)}</span>`).join("")}</div>
+          <div class="actions"><a class="btn small" href="#/pesquisa?${qs({q: `"${d.ds_meshterms[0]}"`, field: "subject"})}">Pesquisar pelo descritor</a><a class="btn small ghost" href="https://www.ncbi.nlm.nih.gov/mesh/${esc(d.uid)}" target="_blank" rel="noopener">Ver no MeSH ↗</a></div></div>`).join("") : '<p class="muted">Nenhum descritor MeSH encontrado.</p>');
+      } catch (err) { html += `<div class="note">MeSH indisponível: ${esc(err.message)}</div>`; }
+      try {
+        const syn = (await getJSON(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(en)}/synonyms/JSON`, {retries: 0})).InformationList?.Information?.[0];
+        if (syn) html += `<h2>Sinônimos químicos (PubChem, CID ${syn.CID})</h2><div class="card"><div class="chips">${syn.Synonym.filter(s => s.length < 60).slice(0, 30).map(x => `<span class="chip" style="cursor:default">${esc(x)}</span>`).join("")}</div><p style="margin:10px 0 0"><a href="https://pubchem.ncbi.nlm.nih.gov/compound/${syn.CID}" target="_blank" rel="noopener">Ver o composto no PubChem ↗</a></p></div>`;
+      } catch { /* não é um composto químico */ }
+      out.innerHTML = html;
+    };
+  }
+  if (tool === "estrategia") {
+    app.innerHTML = head + `<div class="card"><p style="margin-top:0">Escreva um conceito por linha e, em cada linha, os sinônimos separados por vírgula. Os conceitos são combinados com <b>AND</b>; os sinônimos, com <b>OR</b>.</p>
+      <textarea id="c" placeholder="curcumin, curcuma, turmeric&#10;nanoparticles, nanocarriers, nanoformulation&#10;bioavailability"></textarea>
+      <div class="form-grid" style="margin-top:12px"><div><label class="f">Excluir (NOT)</label><input type="text" id="not" placeholder="ex.: review"></div>
+      <div><label class="f">Campo no PubMed</label><select id="tg"><option value="tiab">Título/resumo [tiab]</option><option value="">Todos os campos</option><option value="ti">Só título [ti]</option></select></div>
+      <div><label class="f">Incluir descritor MeSH</label><select id="mh"><option value="1">Sim, buscar no MeSH</option><option value="0">Não</option></select></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="go">Gerar estratégia</button></div></div><div id="out" style="margin-top:14px"></div>`;
+    $("#go").onclick = async () => {
+      const lines = $("#c").value.split("\n").map(l => l.split(",").map(s => s.trim()).filter(Boolean)).filter(l => l.length);
+      if (!lines.length) return toast("Escreva ao menos um conceito");
+      const out = $("#out"); out.innerHTML = '<p class="muted"><span class="spinner"></span> Gerando…</p>';
+      const tag = $("#tg").value, useMesh = $("#mh").value === "1", nots = $("#not").value.split(",").map(s => s.trim()).filter(Boolean);
+      const concepts = [];
+      for (const l of lines) {
+        const terms = l.map(t => translatePt(t) || t).concat(l.filter(t => translatePt(t))).filter((v, i, a) => a.indexOf(v) === i);
+        let mesh = null;
+        if (useMesh) try {
+          const ids = (await ncbi(`${EUTILS}/esearch.fcgi?` + qs({db: "mesh", term: `"${terms[0]}"[MeSH Terms]`, retmax: 5, retmode: "json", tool: "saber_cientifico"}))).esearchresult?.idlist || [];
+          if (ids.length) { const r = (await ncbi(`${EUTILS}/esummary.fcgi?` + qs({db: "mesh", id: ids.join(","), retmode: "json", tool: "saber_cientifico"}))).result;
+            const d = (r.uids || []).map(u => r[u]).find(d => d?.ds_meshterms?.some(x => x.toLowerCase() === terms[0].toLowerCase())) || null; mesh = d?.ds_meshterms?.[0] || null; }
+        } catch {}
+        concepts.push({terms, mesh});
+      }
+      const q = t => /\s|-/.test(t) ? `"${t}"` : t;
+      const pub = concepts.map(c => "(" + (c.mesh ? `"${c.mesh}"[Mesh] OR ` : "") + c.terms.map(t => q(t) + (tag ? `[${tag}]` : "")).join(" OR ") + ")").join(" AND ") + (nots.length ? " NOT (" + nots.map(t => q(t) + (tag ? `[${tag}]` : "")).join(" OR ") + ")" : "");
+      const gen = concepts.map(c => "(" + c.terms.map(q).join(" OR ") + ")").join(" AND ") + (nots.length ? " NOT (" + nots.map(q).join(" OR ") + ")" : "");
+      const epmc = concepts.map(c => "(" + (c.mesh ? `MESH:"${c.mesh}" OR ` : "") + c.terms.map(t => (tag === "ti" ? "TITLE:" : tag === "tiab" ? "TITLE_ABS:" : "") + q(t)).join(" OR ") + ")").join(" AND ") + (nots.length ? " NOT (" + nots.map(q).join(" OR ") + ")" : "");
+      const box = (n, s, link) => `<div class="card" style="margin-bottom:10px"><h3>${n}</h3><div class="ref" style="font-family:ui-monospace,Consolas,monospace;font-size:.86rem;word-break:break-word">${esc(s)}</div><div class="actions"><button class="btn small ghost" data-c="${esc(s)}">Copiar</button>${link ? `<a class="btn small" href="${esc(link)}" ${link.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${link.startsWith("#") ? "Pesquisar em todas as bases" : "Abrir na base ↗"}</a>` : ""}</div></div>`;
+      out.innerHTML = (concepts.some(c => c.mesh) ? `<div class="info" style="margin-bottom:10px">Descritores MeSH encontrados: ${concepts.filter(c => c.mesh).map(c => `<b>${esc(c.mesh)}</b>`).join(", ")}.</div>` : "")
+        + box("Expressão geral (Saber Científico, OpenAlex, Scopus, BVS…)", gen, "#/pesquisa?" + qs({q: gen}))
+        + box("PubMed / PMC", pub, "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(pub))
+        + box("Europe PMC", epmc, "https://europepmc.org/search?query=" + encodeURIComponent(epmc));
+      out.onclick = e => { const b = e.target.closest("[data-c]"); if (b) copy(b.dataset.c); };
+    };
+  }
+  if (tool === "tendencias") {
+    app.innerHTML = head + `<form class="card form-grid" id="f"><div style="grid-column:1/-1"><label class="f">Tema</label><input type="text" name="q" required placeholder="Ex.: solid dispersion, cocrystals, machine learning drug discovery"></div>
+      <div><label class="f">Desde</label><input type="number" name="y1" value="${new Date().getFullYear() - 25}" min="1900"></div><div><label class="f">Área</label>${catSelect("")}</div>
+      <div style="align-self:end"><button class="btn">Analisar</button></div></form><div id="out" style="margin-top:14px"></div>`;
+    $("#f").onsubmit = async e => {
+      e.preventDefault(); const f = new FormData(e.target), raw = f.get("q").trim(), q0 = translatePt(raw) || raw, q = /["()]|\b(AND|OR|NOT)\b/.test(q0) || !q0.includes(" ") ? q0 : `"${q0}"`, y1 = +f.get("y1") || 2000, now = new Date().getFullYear(), c = CAT[f.get("cat")];
+      const out = $("#out"); out.innerHTML = '<p class="muted"><span class="spinner"></span> Consultando o OpenAlex…</p>';
+      const filt = `publication_year:${y1}-${now}` + (c ? ",primary_topic.field.id:" + c.fields.join("|") : "");
+      const g = (by, extra = "") => getJSON("https://api.openalex.org/works?" + qs({search: q, filter: filt + extra, group_by: by})).then(d => d.group_by || []);
+      try {
+        const [years, srcs, oa, total] = await Promise.all([g("publication_year"), g("primary_location.source.id"), g("open_access.is_oa"),
+          getJSON("https://api.openalex.org/works?" + qs({search: q, filter: filt, "per-page": 1})).then(d => d.meta?.count || 0)]);
+        const data = []; for (let y = y1; y <= now; y++) data.push({x: y, y: +(years.find(k => +k.key === y)?.count || 0)});
+        const oaY = oa.find(k => String(k.key) === "true")?.count || 0, oaN = oa.find(k => String(k.key) === "false")?.count || 0;
+        const last5 = data.slice(-6, -1).reduce((s, d) => s + d.y, 0), prev5 = data.slice(-11, -6).reduce((s, d) => s + d.y, 0);
+        out.innerHTML = `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:14px">
+            <div class="card"><div class="muted" style="font-size:.85rem">Publicações (${y1}–${now})</div><div style="font-size:1.7rem;font-weight:700;color:var(--navy)">${total.toLocaleString("pt-BR")}</div></div>
+            <div class="card"><div class="muted" style="font-size:.85rem">Últimos 5 anos completos vs. 5 anteriores</div><div style="font-size:1.7rem;font-weight:700;color:var(--navy)">${prev5 ? (last5 >= prev5 ? "+" : "") + Math.round((last5 / prev5 - 1) * 100) + "%" : "—"}</div></div>
+            <div class="card"><div class="muted" style="font-size:.85rem">Em acesso aberto</div><div style="font-size:1.7rem;font-weight:700;color:var(--navy)">${oaY + oaN ? Math.round(oaY / (oaY + oaN) * 100) + "%" : "—"}</div></div></div>
+          <div class="card"><h3>Publicações por ano — “${esc(q0)}”</h3>${barChart(data)}<p class="muted" style="font-size:.82rem;margin-bottom:0">O ano corrente ainda está incompleto. Fonte: OpenAlex (CC0), busca em título, resumo e texto. Termos com várias palavras são buscados como frase exata.</p></div>
+          <div class="card" style="margin-top:14px"><h3>Periódicos que mais publicam sobre o tema</h3><div class="tbl"><table><tr><th>#</th><th>Periódico</th><th>Publicações</th></tr>${srcs.filter(s => s.key_display_name && s.key !== "unknown").slice(0, 12).map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.key_display_name)}</td><td>${(+s.count).toLocaleString("pt-BR")}</td></tr>`).join("")}</table></div></div>`;
+      } catch (err) { out.innerHTML = `<div class="note">Não foi possível consultar o OpenAlex (${esc(err.message)}).</div>`; }
+    };
+  }
+  if (tool === "citacao") {
+    app.innerHTML = head + `<form class="card row" id="f"><input type="text" name="doi" required placeholder="Ex.: 10.1056/NEJMoa060989 ou https://doi.org/…" style="flex:1 1 300px"><button class="btn">Gerar referência</button></form><div id="out" style="margin-top:14px"></div>`;
+    $("#f").onsubmit = async e => {
+      e.preventDefault(); const d = normDoi(new FormData(e.target).get("doi")), out = $("#out");
+      if (!d) { out.innerHTML = '<div class="note">DOI inválido. Ele começa com “10.” seguido de números e uma barra.</div>'; return; }
+      out.innerHTML = '<p class="muted"><span class="spinner"></span> Consultando o Crossref…</p>';
+      try {
+        const r = {...crossrefParse([(await getJSON(`https://api.crossref.org/works/${encodeURIComponent(d).replace(/%2F/g, "/")}`)).message])[0], sources: [{id: "crossref", name: "Crossref", url: "https://doi.org/" + d}]};
+        r.key = "doi:" + r.doi;
+        out.innerHTML = `<div class="card"><h3>${esc(r.title)}</h3><p class="meta">${esc(r.authors.join("; "))}</p>${Object.entries(STYLES).map(([k, [n, fn]]) => `<h4 style="margin:12px 0 2px">${n}</h4><div class="ref">${fn(r)}</div><button class="btn small ghost" data-k="${k}">Copiar</button>`).join("")}
+          <div class="actions" style="margin-top:14px"><button class="btn small" id="add">+ Adicionar à seleção</button></div></div>`;
+        out.onclick = ev => { const b = ev.target.closest("[data-k]"); if (b) copy(htmlToText(STYLES[b.dataset.k][1](r))); if (ev.target.id === "add") { if (!sel.has(r.key)) sel.toggle(r); toast("Adicionado à seleção"); } };
+      } catch (err) { out.innerHTML = `<div class="note">${err.status === 404 ? "Este DOI não está registrado no Crossref (pode ser de outra agência, como DataCite)." : "Falha ao consultar o Crossref: " + esc(err.message)}</div>`; }
+    };
+  }
+};
+PAGES.sobre = () => {
+  app.innerHTML = `<h1>Sobre o SABER CIENTÍFICO</h1><p class="lead">Todo o conhecimento científico em um só lugar.</p>
+  <div class="card"><h3>Como funciona esta versão</h3>
+  <p>Esta é a versão em um único arquivo HTML. Não há servidor: o seu navegador consulta diretamente as APIs oficiais e públicas de cada base, junta os resultados, elimina duplicatas (mesmo DOI, PMID, PMCID ou título e ano) e mostra em quais bases cada documento aparece.</p>
+  <h3>O que esta versão não tem, em relação à versão com servidor</h3>
+  <ul><li>Funções de inteligência artificial (resumos, comparação de artigos, análise crítica, apoio a revisões), que precisam de uma chave de API guardada em servidor.</li>
+  <li>Bases que exigem chave ou assinatura (BVS/LILACS, CORE, Espacenet, Scopus, Web of Science, Dimensions, Embase): aqui elas aparecem como atalho para a busca no site oficial.</li>
+  <li>Histórico e biblioteca no banco de dados: aqui a seleção e o histórico ficam guardados só neste navegador.</li>
+  <li>Cache compartilhado e índice próprio (OpenSearch).</li></ul>
+  <h3>Direitos autorais, licenças e limites de uso</h3>
+  <p>O site exibe apenas metadados e resumos fornecidos pelas próprias bases por meio das APIs oficiais, sempre com link para a página original. Os textos completos pertencem aos autores e editores. As requisições ao NCBI são enfileiradas para respeitar o limite de 3 por segundo; OpenAlex é CC0; Crossref, Europe PMC, DOAJ, BDTD, ClinicalTrials.gov, PubChem e ChEMBL são consultados conforme seus termos de uso.</p>
+  <h3>Privacidade</h3><p>Nenhum dado seu é enviado a servidores do Saber Científico: só os termos de pesquisa vão diretamente para as bases consultadas.</p></div>`;
+};
+
+/* ============================== roteador ============================== */
+function route() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const [path, query] = h.split("?");
+  const [name, arg] = path.split("/");
+  const params = new URLSearchParams(query || "");
+  $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (name === "categoria" ? "categorias" : name === "pesquisa" || name === "documento" ? "" : name) && !(a.dataset.r === "" && name)));
+  $("#nav").classList.remove("open");
+  const page = PAGES[name] || PAGES[""];
+  page(params, arg ? decodeURIComponent(arg) : undefined);
+  if (name !== "pesquisa") scrollTo(0, 0);
+  document.title = "SABER CIENTÍFICO" + (name === "pesquisa" && params.get("q") ? " — " + params.get("q") : "");
+}
+$("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
+addEventListener("hashchange", route);
+updateSelCount();
+route();
+</script>
+</body>
+</html>

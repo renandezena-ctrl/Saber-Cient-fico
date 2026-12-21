@@ -47,6 +47,15 @@ cd backend && pip install -r requirements-dev.txt && uvicorn app.main:app --relo
 cd frontend && npm install && npm run dev
 ```
 
+### Versão HTML (sem servidor)
+
+O arquivo [`docs/index.html`](docs/index.html) é uma versão completa do site em **um único arquivo HTML**. Ele não precisa de servidor, cartão de crédito nem instalação: o próprio navegador consulta as APIs oficiais e abertas de PubMed, PMC, Cochrane (via PubMed), Europe PMC, SciELO (via Crossref), OpenAlex, Crossref, Semantic Scholar, DOAJ, BDTD, ClinicalTrials.gov, PubChem e ChEMBL. Ele junta os resultados repetidos e mostra em quais bases cada documento aparece.
+
+- **No computador:** baixe o arquivo e abra-o com dois cliques.
+- **Na internet, de graça (GitHub Pages):** no repositório, vá em *Settings → Pages*. Em *Build and deployment*, escolha *Deploy from a branch*, a branch `main` e a pasta `/docs`, e clique em *Save*. Em 1 ou 2 minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+
+Ficam de fora desta versão: as funções de IA, as bases que exigem chave ou assinatura (que aparecem como link para a busca no site oficial) e o histórico em banco de dados (a seleção e o histórico ficam salvos no navegador).
+
 ### Publicar na internet sem cartão (Hugging Face Spaces)
 
 O Hugging Face Spaces hospeda gratuitamente, sem cartão de crédito, o mesmo `Dockerfile` da raiz (o cabeçalho deste README já traz a configuração do Space).
